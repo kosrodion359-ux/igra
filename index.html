@@ -38,19 +38,22 @@ button{font:inherit;color:var(--i);background:var(--p);border:2px solid var(--i)
 </style></head><body>
 <div id="hud" class="u"></div><canvas id="map" width="28" height="28"></canvas><div id="x">+</div><div id="fps" class="u">FPS …</div>
 <div id="top" class="u"></div><div id="board" class="u"></div><div id="plant" class="u">Удерживайте E, чтобы заложить заряд</div>
-<div id="touch"><div id="stick"><i></i></div><button data-a="fire">Огонь</button><button data-a="jump">Прыжок</button><button data-a="crouch">Присесть</button><button data-a="reload">Патроны</button><button data-a="scope">Прицел</button><button data-a="plant">Бомба</button><button data-a="shop">Магазин</button><button data-a="throw">Бросить</button><button data-a="pause">II</button><button data-a="table">Счёт</button></div><div id="slots"><button id="s1"></button><button id="s5"><svg viewBox="0 0 30 20"><path d="M2 6h26v12H2zM6 2h18v3H6z"/><path fill="#ff3b2a" d="M20 8h4v3h-4z"/><path fill="var(--p)" d="M6 9h10v4H6z"/></svg><b>5</b></button></div><div id="scope"><i></i><i></i></div><div id="feed"></div><div id="ammo" class="u"></div><div id="msg" class="u"></div><div id="shop" class="u"><b>Магазин</b><button data-w="ak">1. Калаш — $2900</button><button data-w="deagle">2. Дигл — $700</button><button data-w="awp">3. АВП — $4750</button></div><div id="pause"><div class="u"><h2>Пауза</h2><label>Чувствительность мыши: <b id="sv2"></b><input id="sens2" type="range" min="0.2" max="3" step="0.05"></label><button id="resume">Продолжить</button><button id="home">В главное меню</button></div></div><div id="menu"><h2 id="t">Песчаный квартал · версия 49.4</h2><p id="d">Заложите бомбу на А или Б или убейте всех ботов.</p><p>WASD: ходить<br>Мышь: смотреть и стрелять<br>Esc или P: пауза<br>R: перезарядка<br>5: бомбу в руки<br>G: бросить бомбу<br>1: снова оружие<br>E: заложить бомбу<br>B: магазин<br>Пробел: прыжок<br>C: присесть<br>Shift: тихий шаг<br>На телефоне: джойстик и кнопки на экране, обзор пальцем. Поверните телефон горизонтально.</p><label id="nl">Ваш ник<input id="nick" maxlength="12" placeholder="Придумайте ник" autocomplete="off"></label><label id="sl">Чувствительность мыши: <b id="sv">1.00</b><input id="sens" type="range" min="0.2" max="3" step="0.05" value="1"></label><div id="diff"><button data-d="0">Лёгкая</button><button data-d="1">Нормальная</button><button data-d="2">Сложная</button></div><div id="mp"><b>Вдвоём против ботов</b><button id="mk">Создать приглашение</button><div><input id="code" placeholder="Вставьте код друга"><button id="join">Принять код</button></div><div id="outbox" style="display:none"><input id="out" readonly><button id="copy">Копировать</button></div><p id="netinfo"></p><details id="relay"><summary>Сервер-посредник (TURN)</summary><input id="turl" placeholder="Адрес:порт" autocapitalize="off" autocomplete="off"><input id="tuser" placeholder="Логин" autocapitalize="off" autocomplete="off"><input id="tpass" placeholder="Пароль" autocapitalize="off" autocomplete="off"><label id="ronly"><input id="tonly" type="checkbox"> Только через посредника (для VPN)</label><button id="tcheck">Проверить посредника</button><p id="tinfo"></p></details></div><button id="go">Играть</button></div>
+<div id="touch"><div id="stick"><i></i></div><button data-a="fire">Огонь</button><button data-a="jump">Прыжок</button><button data-a="crouch">Присесть</button><button data-a="reload">Патроны</button><button data-a="scope">Прицел</button><button data-a="plant">Бомба</button><button data-a="shop">Магазин</button><button data-a="throw">Бросить</button><button data-a="pause">II</button><button data-a="table">Счёт</button></div><div id="slots"><button id="s1"></button><button id="s5"><svg viewBox="0 0 30 20"><path d="M2 6h26v12H2zM6 2h18v3H6z"/><path fill="#ff3b2a" d="M20 8h4v3h-4z"/><path fill="var(--p)" d="M6 9h10v4H6z"/></svg><b>5</b></button></div><div id="scope"><i></i><i></i></div><div id="feed"></div><div id="ammo" class="u"></div><div id="msg" class="u"></div><div id="shop" class="u"><b>Магазин</b><button data-w="ak">1. Калаш — $2900</button><button data-w="deagle">2. Дигл — $700</button><button data-w="awp">3. АВП — $4750</button></div><div id="pause"><div class="u"><h2>Пауза</h2><label>Чувствительность мыши: <b id="sv2"></b><input id="sens2" type="range" min="0.2" max="3" step="0.05"></label><button id="resume">Продолжить</button><button id="home">В главное меню</button></div></div><div id="menu"><h2 id="t">Песчаный квартал · версия 49.8</h2><p id="d">Заложите бомбу на А или Б или убейте всех ботов.</p><p>WASD: ходить<br>Мышь: смотреть и стрелять<br>Esc или P: пауза<br>R: перезарядка<br>5: бомбу в руки<br>G: бросить бомбу<br>1: снова оружие<br>E: заложить бомбу<br>B: магазин<br>Пробел: прыжок<br>C: присесть<br>Shift: тихий шаг<br>На телефоне: джойстик и кнопки на экране, обзор пальцем. Поверните телефон горизонтально.</p><label id="nl">Ваш ник<input id="nick" maxlength="12" placeholder="Придумайте ник" autocomplete="off"></label><label id="sl">Чувствительность мыши: <b id="sv">1.00</b><input id="sens" type="range" min="0.2" max="3" step="0.05" value="1"></label><div id="diff"><button data-d="0">Лёгкая</button><button data-d="1">Нормальная</button><button data-d="2">Сложная</button></div><div id="mp"><b>Вдвоём против ботов</b><button id="mk">Создать приглашение</button><div><input id="code" placeholder="Вставьте код друга"><button id="join">Принять код</button></div><div id="outbox" style="display:none"><input id="out" readonly><button id="copy">Копировать</button></div><p id="netinfo"></p><details id="relay"><summary>Сервер-посредник (TURN)</summary><input id="turl" placeholder="Адрес:порт" autocapitalize="off" autocomplete="off"><input id="tuser" placeholder="Логин" autocapitalize="off" autocomplete="off"><input id="tpass" placeholder="Пароль" autocapitalize="off" autocomplete="off"><label id="ronly"><input id="tonly" type="checkbox"> Только через посредника (для VPN)</label><button id="tcheck">Проверить посредника</button><p id="tinfo"></p></details></div><button id="go">Играть</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const N=28,C=2.3,K=C/3,g=[...Array(N)].map(()=>Array(N).fill(1));
-[[1, 1, 7, 1], [1, 2, 3, 4], [5, 2, 5, 2], [5, 3, 8, 3], [9, 3, 19, 4], [14, 2, 16, 4], [20, 3, 25, 4], [23, 5, 25, 7], [20, 6, 22, 7], [1, 5, 7, 9], [6, 10, 9, 10], [9, 5, 9, 9], [1, 10, 2, 14], [10, 5, 11, 6], [11, 7, 11, 11], [10, 11, 10, 11], [10, 12, 11, 12], [10, 13, 16, 14], [17, 8, 21, 14], [22, 8, 22, 9], [23, 8, 24, 12], [25, 12, 25, 12], [26, 7, 26, 12], [3, 14, 9, 14], [11, 15, 12, 15], [9, 16, 13, 18]].forEach(([a,b,c,d])=>{for(let z=b;z<=d;z++)for(let x=a;x<=c;x++)g[z][x]=0});
+[[1, 1, 7, 1], [1, 2, 3, 4], [5, 2, 5, 2], [5, 3, 8, 3], [9, 3, 19, 4], [14, 2, 16, 4], [20, 3, 25, 4], [23, 5, 25, 7], [20, 6, 22, 7], [1, 5, 7, 9], [6, 10, 9, 10], [9, 5, 9, 9], [1, 10, 2, 14], [10, 5, 11, 6], [11, 7, 11, 11], [10, 11, 10, 11], [10, 12, 11, 12], [10, 13, 16, 14], [17, 8, 21, 14], [22, 8, 22, 9], [23, 8, 24, 12], [25, 12, 25, 12], [26, 7, 26, 12], [3, 14, 9, 14], [11, 15, 12, 15], [9, 16, 13, 18], [14, 17, 19, 18], [18, 15, 19, 16]].forEach(([a,b,c,d])=>{for(let z=b;z<=d;z++)for(let x=a;x<=c;x++)g[z][x]=0});
 [[20, 8], [20, 9], [2, 6], [5, 8], [18, 12], [21, 13], [24, 10], [1, 12], [10, 5], [10, 18], [13, 16], [23, 3],[3, 2], [7, 9], [19, 9], [16, 14]].forEach(([x,z])=>g[z][x]=2);g[12][10]=3;[[22, 8], [23, 8], [24, 8], [25, 8], [25, 9], [25, 10], [25, 11], [22, 9]].forEach(([x,z])=>g[z][x]=1);[[20, 8], [20, 9], [21, 8], [10, 7], [10, 8], [10, 9], [10, 10], [22, 10], [22, 11]].forEach(([x,z])=>g[z][x]=0);
+g[5][23]=g[6][23]=1;g[9][19]=0;g[9][20]=2;
+// ящик у лестницы сдвинут вплотную к ступеням
+const crateX=(x,z)=>x+.5-(x===20&&z===9?.32:0);
 // комната окна: ряд 11 — окно, ряд 12 — комната, сзади доска и стена
 for(const x of[9,10,11]){g[11][x]=3;g[12][x]=g[13][x]=0}
 for(const[x,z]of[[7,12],[8,12],[7,13],[10,15],[11,15],[12,15]])g[z][x]=0;g[1][6]=g[1][7]=1;
-const zones=[['Точка Б',1,5,7,9],['Точка А',17,8,21,14],['Шорт',9,5,9,10],['Мид',10,5,11,10],['Окно',9,11,11,12],['Лестница',18,3,20,4],['Верх',20,3,26,7],['Спуск',26,8,26,11],['База атаки',14,2,16,4],['База защиты',9,16,13,18]];
+const zones=[['Точка Б',1,5,7,9],['Точка А',17,8,21,14],['Шорт',9,5,9,10],['Мид',10,5,11,10],['Окно',9,11,11,12],['Лестница',18,3,20,4],['Верх',20,3,26,7],['Спуск',26,8,26,11],['База атаки',14,2,16,4],['База защиты',9,16,13,18],['Тоннель',14,17,19,18],['Тоннель',18,15,19,16]];
 function hy(X,Z){const c=v=>Math.max(0,Math.min(1,v)),x=X/C,z=Z/C;
 if(x>=9&&x<10&&z>=4&&z<11)return .6*c((z-4)/1.5);if(x>=7&&x<9&&z>=10&&z<11)return .6*c((x-7)/2);
-if(x>=26)return 1.5*c((11-z)/3);if(x>=20&&x<22&&z>=8&&z<11)return (11-z)/2;return z<8?1.5*c((x-18)/2):0}
+if(x>=26)return 1.5*c((11-z)/3);if(x>=20.6&&x<22&&z>=8&&z<11)return (11-z)/2;return z<8?1.5*c((x-18)/2):0}
 const sites={'А':[17,8,21,14],'Б':[1,5,7,9]};
 const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(R.domElement);
 const S=new THREE.Scene();S.background=new THREE.Color('#8fc4dc');S.fog=new THREE.Fog('#d9cda8',25,70);
@@ -79,15 +82,16 @@ box(N*C,.2,N*C,floor,N*C/2,-.1,N*C/2);
 for(let z=0;z<N;z++)for(let x=0;x<N;x++){const v=g[z][x],X=(x+.5)*C,Z=(z+.5)*C;
 if(v==1&&[-1,0,1].some(a=>[-1,0,1].some(b=>(g[z+a]||[])[x+b]!==undefined&&g[z+a][x+b]!==1))){const h=4+(x*7+z*3)%3;box(C,h,C,walls[(x+z*2)%3],X,h/2,Z);box(C+.08,.55,C+.08,base,X,.27,Z);box(C+.14,.14,C+.14,base,X,h-.1,Z);
 if((x*5+z*3)%4==0)for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if((g[z+b]||[])[x+a]===0){const w=a?.08:.8,d=a?.8:.08,px=X+a*(C/2+.04),pz=Z+b*(C/2+.04);box(w,1,d,shade,px,2.2+hy(px,pz),pz);box(a?.2:1,.1,a?1:.2,base,px,1.65+hy(px,pz),pz)}if((x+z)%5==0)box(C+.1,.3,C+.1,teal,X,h,Z)}
-if(v==2)box(C*.7,1.4,C*.7,crate,X,.7+hy(X,Z),Z)}
+if(v==2){const cx=crateX(x,z)*C;box(C*.7,1.4,C*.7,crate,cx,.7+hy(cx,Z),Z)}}
 for(const k in sites){const[a,b,c,d]=sites[k],m=new THREE.MeshBasicMaterial({color:'#c2412d',transparent:true,opacity:.25});box((c-a+1)*C,.02,(d-b+1)*C,m,(a+c+1)*C/2,.02,(b+d+1)*C/2)}
 const wood=mat('#c79a6a'),stone=mat('#efe0bd'),red=mat('#b5432f'),green=mat('#3f7d3a'),metal=mat('#9aa0a6'),glow=new THREE.MeshBasicMaterial({color:'#ffdf8a'});
 wood.map=planks;stone.map=paving;
 const at=(w,h,d,m,x,y,z)=>box(w*K,h,d*K,m,x*C,y,z*C);
 // Приподнятые полы и лестницы
 const slope=(x,z)=>[hy((x+.05)*C,(z+.5)*C)-hy((x+.95)*C,(z+.5)*C),hy((x+.5)*C,(z+.05)*C)-hy((x+.5)*C,(z+.95)*C)].map(Math.abs);
-for(let z=0;z<N;z++)for(let x=0;x<N;x++){if(g[z][x]==1||g[z][x]==3)continue;const[a,b]=slope(x,z),n=a+b>.02?5:1;
+for(let z=0;z<N;z++)for(let x=0;x<N;x++){if(g[z][x]==1||g[z][x]==3||x==20&&z>=8&&z<11)continue;const[a,b]=slope(x,z),n=a+b>.02?5:1;
 for(let i=0;i<n;i++){const X=(x+(a>b?(i+.5)/n:.5))*C,Z=(z+(a>b?.5:(i+.5)/n))*C,h=hy(X,Z);if(h>.02)box(n>1&&a>b?C/n:C,h,n>1&&a<=b?C/n:C,stone,X,h/2,Z)}}
+for(let i=0;i<15;i++){const Z=(8+(i+.5)/5)*C,h=hy(20.6*C,Z);if(h>.02)box(C*.4,h,C/5,stone,20.8*C,h/2,Z)}
 // Предметы только на полу у стен и в углах, лампы только на стенах
 const wall=(x,z)=>(g[z]||[])[x]===1,open=(x,z)=>(g[z]||[])[x]===0;let corner=0;
 for(let z=1;z<N-1;z++)for(let x=1;x<N-1;x++){if(!open(x,z)||x==9||(x>2&&x<12&&z>9&&z<14)||slope(x,z)[0]+slope(x,z)[1]>.05)continue;const y=hy((x+.5)*C,(z+.5)*C);
@@ -104,6 +108,7 @@ const slab=(x0,x1,y0,y1,z,d,m)=>box(x1-x0,y1-y0,d,m,(x0+x1)/2,(y0+y1)/2,z);
 slab(L,W0,0,2.3,WZ,.4,walls[1]);slab(W1,R2,0,2.3,WZ,.4,walls[1]);slab(W0,W1,0,1,WZ,.4,walls[1]);slab(W0,W1,1,1.08,WZ,.55,teal);slab(L,R2,2.3,4.1,WZ,.4,walls[1]);
 slab(L,R2,0,4.1,BZ,.3,walls[0]);slab(10*C,R2,0,4.1,5*C,.3,walls[0]);
 box(.3,1.8,C,walls[0],L,3.2,12.5*C);
+box(.6*C,5,C+.06,walls[0],20.3*C,2.5,7.5*C);
 // Одинаковые по материалу неподвижные блоки рисуются за один вызов
 {const groups=new Map(),unit=new THREE.BoxGeometry(1,1,1);
 for(const o of[...S.children])if(o.isMesh&&o.geometry.type==='BoxGeometry'){if(!groups.has(o.material))groups.set(o.material,[]);groups.get(o.material).push(o)}
@@ -150,7 +155,7 @@ const cell=(x,z)=>(g[Math.floor(z/C)]||[])[Math.floor(x/C)];
 const span=(x,a,b)=>x>=a&&x<=b;
 const plank=(x,z)=>board.hp>0&&Math.abs(x-L)<.15&&span(z,DZ,BZ);
 // глухие тонкие стены: за комнатой окна и сверху мида
-const thin=(x,z,m)=>(span(x,L,R2)&&Math.abs(z-BZ)<.15+m)||(span(x,10*C-m,R2)&&Math.abs(z-5*C)<.15+m);
+const thin=(x,z,m)=>(span(x,20*C-m,20.6*C+m)&&span(z,7*C-m,8*C+m))||(span(x,L,R2)&&Math.abs(z-BZ)<.15+m)||(span(x,10*C-m,R2)&&Math.abs(z-5*C)<.15+m);
 const onSill=(x,z)=>span(x,W0,W1)&&Math.abs(z-WZ)<.6;
 // что в стенах комнаты останавливает взгляд и пулю
 const solid=(x,z,y)=>thin(x,z,0)||plank(x,z)||(Math.abs(x-L)<.15&&span(z,DZ,BZ)&&y>2.3)||(span(x,L,R2)&&Math.abs(z-WZ)<.2&&(x<W0||x>W1||y<1.05||y>2.3));
@@ -160,7 +165,7 @@ if(board.hp>0&&Math.abs(x-L)<.15+r&&z+r>DZ&&z-r<BZ)return true;
 if(x+r>L&&x-r<R2&&Math.abs(z-WZ)<.2+r)return!(x-r>=W0&&x+r<=W1&&!!p&&(onSill(p.x,p.z)||(!!low()&&gnd(p.x,p.z)+jy>=.45)));return false}
 function breakBoard(dm){if(board.hp<=0)return;board.hp-=dm;noise(900,.35,.12);if(board.hp<=0){board.m.visible=false;noise(1800,.6,.3)}}
 // Ящик занимает не всю клетку: пули и взгляд проходят мимо него и поверх него
-const crates=[];g.forEach((row,z)=>row.forEach((v,x)=>{if(v===2)crates.push({x:(x+.5)*C,z:(z+.5)*C,y:hy((x+.5)*C,(z+.5)*C)})}));
+const crates=[];g.forEach((row,z)=>row.forEach((v,x)=>{if(v===2)crates.push({x:crateX(x,z)*C,z:(z+.5)*C,y:hy(crateX(x,z)*C,(z+.5)*C)})}));
 const HALF=C*.35,cheb=(x,z,k)=>Math.max(Math.abs(x-k.x),Math.abs(z-k.z));
 // пол под игроком: земля или верх ящика
 const gnd=(x,z)=>{if(onSill(x,z))return 1.05;const k=crates.find(k=>cheb(x,z,k)<HALF+.15);return k?k.y+1.4:hy(x,z)};
@@ -173,7 +178,7 @@ return!crates.some(k=>crateHit([a.x,ya,a.z],[dx,yb-ya,dz],k))}
 function move(p,dx,dz){const ok=(x,z)=>free(x,z,p)&&(crates.some(k=>cheb(x,z,k)<HALF+.15)||hy(x,z)-gnd(p.x,p.z)-jy<.45);if(ok(p.x+dx,p.z))p.x+=dx;if(ok(p.x,p.z+dz))p.z+=dz}
 function shut(a,b){const i=Math.min(a,b),x=i%N,z=Math.floor(i/N);return Math.abs(a-b)===N?(z===12&&x>=9&&x<=11)||(z===4&&(x===10||x===11)):board.hp>0&&z===12&&x===8}
 function step(from,to){const k=p=>Math.floor(p.z/C)*N+Math.floor(p.x/C),s=k(from),q=[k(to)],prev={[q[0]]:q[0]};
-for(const c of q){if(c==s)break;for(const n of[c+1,c-1,c+N,c-N])if(!(n in prev)&&!shut(c,n)&&g[Math.floor(n/N)][n%N]===0&&Math.abs(hy((n%N+.5)*C,(Math.floor(n/N)+.5)*C)-hy((c%N+.5)*C,(Math.floor(c/N)+.5)*C))<.55){prev[n]=c;q.push(n)}}
+for(const c of q){if(c==s)break;for(const n of[c+1,c-1,c+N,c-N])if(!(n in prev)&&n!==7*N+20&&!shut(c,n)&&g[Math.floor(n/N)][n%N]===0&&Math.abs(hy((n%N+.5)*C,(Math.floor(n/N)+.5)*C)-hy((c%N+.5)*C,(Math.floor(c/N)+.5)*C))<.55){prev[n]=c;q.push(n)}}
 const n=prev[s]??s;return{x:(n%N+.5)*C,z:(Math.floor(n/N)+.5)*C}}
 let net=null,mate=null;const friend={k:0,d:0,dmg:0};
 const P={x:0,z:0},$=id=>document.getElementById(id),keys={};let yaw=0,pitch=0,hp,ammo,reload,cool,bots=[],run=false,plant=0,bomb=null,timer,planting=false,defuser=null,defuse=0,firing=false;
@@ -258,9 +263,11 @@ const[fav,,rare]=keys3.sort((a,b)=>habit[b]-habit[a]);if(habit[fav]<2||habit[fav
 for(const from of[rare,...keys3]){const i=roles.indexOf(from);if(from!==fav&&i>=0&&(from==='Окно'||roles.filter(x=>x===from).length>1)){roles[i]=fav;break}}return roles}
 const apart=(p,q)=>Math.max(Math.abs(p.x-q.x),Math.abs(p.z-q.z))>C*1.5;
 function pickSpot(list,self){const others=bots.filter(o=>o!==self&&o.hp>0&&o.spot),good=list.filter(p=>others.every(o=>apart(p,o.spot))&&(!self.spot||apart(p,self.spot))),from=good.length?good:list;return from[Math.random()*from.length|0]}
-function assign(b,role){b.role=role;b.spot=null;const points=hot(role),good=SPOTS[role].filter(s=>points.some(p=>watches(s,p)));b.spot=pickSpot(good.length&&Math.random()<.75?good:SPOTS[role],b);b.watch=points.find(p=>watches(b.spot,p));b.goal=null;b.hold=7+Math.random()*8}
+// Два пути на А: боты делятся поровну между коннектором и тоннелем
+const ROUTES=[{x:16.5*C,z:13.5*C},{x:18.5*C,z:16.5*C}];
+function assign(b,role){b.role=role;b.spot=null;b.via=null;const points=hot(role),good=SPOTS[role].filter(s=>points.some(p=>watches(s,p)));b.spot=pickSpot(good.length&&Math.random()<.75?good:SPOTS[role],b);b.watch=points.find(p=>watches(b.spot,p));b.goal=null;b.hold=7+Math.random()*8}
 // Вокруг заряда: прикрывающие занимают клетки в нескольких шагах от него
-function retake(){for(const b of bots){const near=[];for(let z=0;z<N;z++)for(let x=0;x<N;x++){const p={x:(x+.5)*C,z:(z+.5)*C},d=Math.hypot(p.x-bomb.x,p.z-bomb.z);if(flat(x,z)&&d>C*1.2&&d<C*3.5&&sees(p,1.5,bomb,hy(bomb.x,bomb.z)+1))near.push(p)}b.spot=null;b.spot=near.length?pickSpot(near,b):null;b.goal=null}}
+function retake(){for(const b of bots){const near=[];for(let z=0;z<N;z++)for(let x=0;x<N;x++){const p={x:(x+.5)*C,z:(z+.5)*C},d=Math.hypot(p.x-bomb.x,p.z-bomb.z);if(flat(x,z)&&d>C*1.2&&d<C*3.5&&sees(p,1.5,bomb,hy(bomb.x,bomb.z)+1))near.push(p)}b.via=null;b.spot=null;b.spot=near.length?pickSpot(near,b):null;b.goal=null}}
 // Игрока заметили на пленте: окно и один бот с другой точки идут помогать
 function callOut(P){const k=Object.keys(sites).find(k=>{const[a,b,c,d]=sites[k],x=P.x/C,z=P.z/C;return x>=a-1&&x<c+2&&z>=b-1&&z<d+2});if(!k)return;called=true;const alive=bots.filter(b=>b.hp>0);for(const b of[alive.find(b=>b.role==='Окно'),alive.find(b=>b.role!==k&&b.role!=='Окно')])if(b)assign(b,k)}
 const cellOf=p=>Math.floor(p.z/C)*N+Math.floor(p.x/C);
@@ -336,7 +343,7 @@ for(const r of tracers){S.remove(r.o);S.remove(r.hit)}tracers=[];jy=vy=walked=ti
 full();
 bots.forEach(b=>trash(b.m));P.x=(net&&!net.host?14.5:15.5)*C;P.z=2.5*C;yaw=Math.PI;pitch=0;plant=0;mags={};equip(hp>0?wid:'ak');hp=100;cool=0;if(bomb)trash(bomb.m);bomb=null;inHand=false;loose=null;loot.visible=false;litter.forEach(removeMag);litter=[];lastRel=0;carrier=guest()?null:pal&&Math.random()<.5?'guest':'host';defuser=null;defuse=0;kick=rec=sway=spray=0;firing=false;
 called=false;runner=null;bots=[];const spawn=[[9,17],[10,17],[11,17],[12,17],[11,18]];
-plan().forEach((role,id)=>{const[x,z]=spawn[id],{m,legs,rifle,arms}=soldier(),w=guest()?hostGuns?.[id]||'ak':botGun(role);armBot(m,rifle,arms,w);S.add(m);const bot={m,legs,w,id,x:(x+.5)*C,z:(z+.5)*C,hp:100,wait:1,goal:null,phase:0,strafe:0};m.position.set(bot.x,hy(bot.x,bot.z),bot.z);bots.push(bot);assign(bot,role)});
+let route=Math.random()*2|0;plan().forEach((role,id)=>{const[x,z]=spawn[id],{m,legs,rifle,arms}=soldier(),w=guest()?hostGuns?.[id]||'ak':botGun(role);armBot(m,rifle,arms,w);S.add(m);const bot={m,legs,w,id,x:(x+.5)*C,z:(z+.5)*C,hp:100,wait:1,goal:null,phase:0,strafe:0};m.position.set(bot.x,hy(bot.x,bot.z),bot.z);bots.push(bot);assign(bot,role);if(role==='А')bot.via=ROUTES[route++%2]});
 board.hp=100;board.m.visible=true;run=true;setPause(false);roundDir=null;$('menu').style.display='none';if(pal){pal.hp=100;pal.plant=0;if(net.host){pal.x=14.5*C;pal.z=2.5*C;send({t:'start',guns:bots.map(b=>b.w),level,fresh:fresh||!score[0]&&!score[1]})}}}
 function end(t,d){over=true;defuser=null;defuse=0;scoped=firing=false;score[t==='Победа'?0:1]++;closeShop(Math.max(...score)<10);
 if(Math.max(...score)>=10){matchOver=true;t=score[0]>=10?'Матч выигран':'Матч проигран';d=`Итоговый счёт ${score[0]} : ${score[1]}. Новый матч начнётся с нуля.`}send({t:'end',score,matchOver,title:t,desc:d,text:`<b>${t}</b><br>${d}`});if(!matchOver){overT=5;overText=`<b>${t}</b><br>${d}`;$('msg').style.display='block';return}run=false;$('t').textContent=t;$('d').textContent=d;$('go').textContent=matchOver?'Новый матч':'Ещё раз';$('diff').style.display=matchOver?'':'none';$('menu').style.display='';document.exitPointerLock?.()}
@@ -350,7 +357,7 @@ kick=1;spray++;if(wid==='ak'){const[up,right]=PATTERN[Math.min(spray,29)];rec=up
 if(!ammo){reload=W.reload;scoped=false}}
 const M=Math.round(180*(devicePixelRatio||1)),u=M/N,edge=i=>Math.round(i*u);$('map').width=$('map').height=M;
 const map=$('map').getContext('2d'),sheet=document.createElement('canvas');sheet.width=sheet.height=M;
-{const q=sheet.getContext('2d');for(let z=0;z<N;z++)for(let x=0;x<N;x++){q.fillStyle=g[z][x]?'#6b5236':'#f3dfb6';q.fillRect(edge(x),edge(z),edge(x+1)-edge(x),edge(z+1)-edge(z))}q.fillStyle='#6b5236';q.fillRect(edge(9),edge(13)-2,edge(12)-edge(9),4);q.fillRect(edge(10),edge(5)-2,edge(12)-edge(10),4);q.fillStyle='#b97a45';q.fillRect(edge(9)-2,edge(12),4,edge(13)-edge(12));q.fillStyle='#c2412d';q.font=`bold ${edge(2.5)}px system-ui,sans-serif`;q.textAlign='center';q.textBaseline='middle';q.fillText('А',edge(19.5),edge(11.5));q.fillText('Б',edge(4.5),edge(7.5))}
+{const q=sheet.getContext('2d');for(let z=0;z<N;z++)for(let x=0;x<N;x++){q.fillStyle=g[z][x]?'#6b5236':'#f3dfb6';q.fillRect(edge(x),edge(z),edge(x+1)-edge(x),edge(z+1)-edge(z))}q.fillStyle='#6b5236';q.fillRect(edge(9),edge(13)-2,edge(12)-edge(9),4);q.fillRect(edge(10),edge(5)-2,edge(12)-edge(10),4);q.fillRect(edge(20),edge(7),edge(20.6)-edge(20),edge(8)-edge(7));q.fillStyle='#b97a45';q.fillRect(edge(9)-2,edge(12),4,edge(13)-edge(12));q.fillStyle='#c2412d';q.font=`bold ${edge(2.5)}px system-ui,sans-serif`;q.textAlign='center';q.textBaseline='middle';q.fillText('А',edge(19.5),edge(11.5));q.fillText('Б',edge(4.5),edge(7.5))}
 let hudText='',mapKey='';
 const dot=(x,z,c)=>{map.beginPath();map.arc(x*u,z*u,u*.85,0,7);map.fillStyle=c;map.fill();map.lineWidth=u*.25;map.strokeStyle='#fff';map.stroke()};
 function draw(){const x=P.x/C,z=P.z/C,alive=!spectating(),M2=net&&pal&&run&&pal.hp>0?pal.v||pal:null,key=x.toFixed(2)+','+z.toFixed(2)+alive+(M2?'m'+(M2.x/C).toFixed(2)+','+(M2.z/C).toFixed(2):'')+(bomb?bomb.x+','+bomb.z:'')+(loose?'d'+loose.x.toFixed(1)+loose.z.toFixed(1):'');if(key===mapKey)return;mapKey=key;
@@ -382,7 +389,7 @@ if((b.wait-=dt)<=0){b.wait=botDelay(b.w);b.strafe=Math.floor(Math.random()*3)-1;
 const end2=hit?aim:reach(from,{x:(aim.x-from.x)/al,y:(aim.y-from.y)/al,z:(aim.z-from.z)/al});tracer(from,end2,theirs,theirs);send({t:'tr',bot:1,a:from,b:end2});if(hit)hurt(T,b)}}
 else if(bomb&&!over&&Math.hypot(bomb.x-b.x,bomb.z-b.z)<1.2){if(!defuser){defuser=b;defuse=0}if(defuser===b){defuse+=dt;b.m.scale.y=.7}}
 else if(b.role==='Окно'&&board.hp>0&&!bomb){b.wait=Math.max(b.wait,botReact(b));b.strafe=0;const t={x:8.5*C,z:12.5*C};if(!walkTo(b,t,2.6,d,dt)&&Math.hypot(b.x-t.x,b.z-t.z)<1.4){b.m.rotation.y=-Math.PI/2;if((b.hit=(b.hit||0)+dt)>.6){b.hit=0;const from=muzzle(b.x,hy(b.x,b.z),b.z,1,0,.6),to={x:L,y:from.y,z:from.z};sfx.shot(.6*near(d));tracer(from,to,theirs,theirs);send({t:'tr',bot:1,a:from,b:to});breakBoard(100)}}}
-else{b.wait=Math.max(b.wait,botReact(b));b.strafe=0;const target=bomb&&b===runner?bomb:b.spot;
+else{b.wait=Math.max(b.wait,botReact(b));b.strafe=0;if(b.via&&Math.hypot(b.x-b.via.x,b.z-b.via.z)<1.25){b.via=null;b.goal=null}const target=bomb&&b===runner?bomb:b.via||b.spot;
 if(!(target&&walkTo(b,target,bomb?3:2.6,d,dt))){const[wx,wz]=WATCH[b.role],look=bomb||b.watch||{x:(wx+.5)*C,z:(wz+.5)*C};b.m.rotation.y=Math.atan2(b.x-look.x,b.z-look.z)+Math.sin(performance.now()/900+b.id*2)*.5;
 if(!bomb&&(b.hold-=dt)<=0)assign(b,b.role)}}
 b.m.position.set(b.x,hy(b.x,b.z),b.z)}
