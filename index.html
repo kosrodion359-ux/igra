@@ -17,6 +17,7 @@ button{font:inherit;color:var(--i);background:var(--p);border:2px solid var(--i)
 #fps{left:50%;bottom:8px;transform:translateX(-50%);white-space:nowrap}#slots{position:fixed;right:10px;bottom:10px;display:flex;gap:6px;z-index:2}#slots button{position:relative;height:54px;min-width:70px;padding:4px 10px;border-radius:6px;touch-action:none}#slots button.on{border:3px solid var(--a);color:var(--a)}#slots svg{height:22px;max-width:86px;fill:currentColor;display:block;margin:0 auto}#slots b{display:block;font-size:12px}#top{left:50%;top:8px;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:20px}#top small{display:block;font-size:12px}
 #board{left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:none;padding:14px}#board table{border-collapse:collapse}#board th,#board td{padding:5px 12px;text-align:right}#board th:first-child,#board td:first-child{text-align:left}#board tr.me{color:var(--a)}#board tr.dead{opacity:.5}
 #hint{left:50%;top:62%;transform:translateX(-50%);display:none;z-index:2;pointer-events:none;white-space:nowrap}
+#hurt{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 90px 30px #c0170f;opacity:0}
 #plant{left:50%;bottom:56px;transform:translateX(-50%);display:none}
 #menu{z-index:4;position:fixed;inset:0;margin:auto;width:min(94vw,560px);height:max-content;background:var(--p);border:3px solid var(--a);padding:18px;border-radius:8px}
 #go{position:static;width:100%;height:48px;border-radius:6px;background:var(--a);color:var(--p)}
@@ -63,7 +64,7 @@ input:not([type=range]):not([type=checkbox]){font-size:16px!important}
 </style></head><body>
 <div id="hud" class="u"></div><canvas id="map" width="28" height="28"></canvas><div id="x">+</div><div id="fps" class="u">FPS …</div>
 <div id="top" class="u"></div><div id="board" class="u"></div><div id="plant" class="u">Удерживайте E, чтобы заложить заряд</div>
-<div id="touch"><div id="stick"><i></i></div><button data-a="fire">Огонь</button><button data-a="jump">Прыжок</button><button data-a="crouch">Присесть</button><button data-a="reload">Патроны</button><button data-a="scope">Прицел</button><button data-a="plant">Бомба</button><button data-a="shop">Магазин</button><button data-a="throw">Бросить</button><button data-a="pause">II</button><button data-a="table">Счёт</button><button data-a="chat">Чат</button></div><button id="mic"></button><audio id="voice" autoplay></audio><div id="chat"><div id="chatlog"></div><div id="chatrow"><input id="chatin" maxlength="120" placeholder="Сообщение" autocomplete="off" enterkeyhint="send"><button id="chatsend">Отпр.</button></div></div><div id="slots"><button id="s1"></button><button id="s5"><svg viewBox="0 0 30 20"><path d="M2 6h26v12H2zM6 2h18v3H6z"/><path fill="#ff3b2a" d="M20 8h4v3h-4z"/><path fill="var(--p)" d="M6 9h10v4H6z"/></svg><b>5</b></button></div><div id="hint" class="u">Кликните по игре, чтобы захватить мышь</div><div id="scope"><i></i><i></i></div><div id="feed"></div><div id="ammo" class="u"></div><div id="msg" class="u"></div><div id="shop" class="u"><b>Магазин</b><button data-w="ak">1. Калаш — $2900</button><button data-w="deagle">2. Дигл — $700</button><button data-w="awp">3. АВП — $4750</button></div><div id="pause"><div class="u"><h2>Пауза</h2><label>Чувствительность мыши: <b id="sv2"></b><input id="sens2" type="range" min="0.2" max="3" step="0.05"></label><button id="resume">Продолжить</button><button id="home">В главное меню</button></div></div><div id="menu"><h2 id="t">Песчаный квартал · версия 61</h2><p id="d">Заложите бомбу на А или Б или убейте всех ботов.</p><label id="nl">Ваш ник<input id="nick" maxlength="12" placeholder="Придумайте ник" autocomplete="off"></label><label id="sl">Чувствительность мыши: <b id="sv">1.00</b><input id="sens" type="range" min="0.2" max="3" step="0.05" value="1"></label><div id="diff"><button data-d="0">Лёгкая</button><button data-d="1">Нормальная</button><button data-d="2">Сложная</button></div><div id="mp"><b>Вдвоём против ботов</b><button id="mk">Создать приглашение</button><div><input id="code" placeholder="Код друга" autocapitalize="off" spellcheck="false" autocorrect="off" autocomplete="off"><button id="join">Принять код</button></div><div id="outbox" style="display:none"><input id="out" readonly><button id="copy">Копировать</button></div><p id="netinfo"></p><details id="relay"><summary>Сервер-посредник (TURN)</summary><input id="turl" placeholder="Адрес:порт" autocapitalize="off" autocomplete="off"><input id="tuser" placeholder="Логин" autocapitalize="off" autocomplete="off"><input id="tpass" placeholder="Пароль" autocapitalize="off" autocomplete="off"><label id="ronly"><input id="tonly" type="checkbox"> Только через посредника (для VPN)</label><button id="tcheck">Проверить посредника</button><p id="tinfo"></p></details></div><button id="go">Играть</button></div>
+<div id="touch"><div id="stick"><i></i></div><button data-a="fire">Огонь</button><button data-a="jump">Прыжок</button><button data-a="crouch">Присесть</button><button data-a="reload">Патроны</button><button data-a="scope">Прицел</button><button data-a="plant">Бомба</button><button data-a="shop">Магазин</button><button data-a="throw">Бросить</button><button data-a="pause">II</button><button data-a="table">Счёт</button><button data-a="chat">Чат</button></div><button id="mic"></button><audio id="voice" autoplay></audio><div id="chat"><div id="chatlog"></div><div id="chatrow"><input id="chatin" maxlength="120" placeholder="Сообщение" autocomplete="off" enterkeyhint="send"><button id="chatsend">Отпр.</button></div></div><div id="slots"><button id="s1"></button><button id="s5"><svg viewBox="0 0 30 20"><path d="M2 6h26v12H2zM6 2h18v3H6z"/><path fill="#ff3b2a" d="M20 8h4v3h-4z"/><path fill="var(--p)" d="M6 9h10v4H6z"/></svg><b>5</b></button></div><div id="hint" class="u">Кликните по игре, чтобы захватить мышь</div><div id="hurt"></div><div id="scope"><i></i><i></i></div><div id="feed"></div><div id="ammo" class="u"></div><div id="msg" class="u"></div><div id="shop" class="u"><b>Магазин</b><button data-w="ak">1. Калаш — $2900</button><button data-w="deagle">2. Дигл — $700</button><button data-w="awp">3. АВП — $4750</button></div><div id="pause"><div class="u"><h2>Пауза</h2><label>Чувствительность мыши: <b id="sv2"></b><input id="sens2" type="range" min="0.2" max="3" step="0.05"></label><button id="resume">Продолжить</button><button id="home">В главное меню</button></div></div><div id="menu"><h2 id="t">Песчаный квартал · версия 63</h2><p id="d">Заложите бомбу на А или Б или убейте всех ботов.</p><label id="nl">Ваш ник<input id="nick" maxlength="12" placeholder="Придумайте ник" autocomplete="off"></label><label id="sl">Чувствительность мыши: <b id="sv">1.00</b><input id="sens" type="range" min="0.2" max="3" step="0.05" value="1"></label><div id="diff"><button data-d="0">Лёгкая</button><button data-d="1">Нормальная</button><button data-d="2">Сложная</button></div><div id="mp"><b>Вдвоём против ботов</b><button id="mk">Создать приглашение</button><div><input id="code" placeholder="Код друга" autocapitalize="off" spellcheck="false" autocorrect="off" autocomplete="off"><button id="join">Принять код</button></div><div id="outbox" style="display:none"><input id="out" readonly><button id="copy">Копировать</button></div><p id="netinfo"></p><details id="relay"><summary>Сервер-посредник (TURN)</summary><input id="turl" placeholder="Адрес:порт" autocapitalize="off" autocomplete="off"><input id="tuser" placeholder="Логин" autocapitalize="off" autocomplete="off"><input id="tpass" placeholder="Пароль" autocapitalize="off" autocomplete="off"><label id="ronly"><input id="tonly" type="checkbox"> Только через посредника (для VPN)</label><button id="tcheck">Проверить посредника</button><p id="tinfo"></p></details></div><button id="go">Играть</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const N=28,C=2.3,K=C/3,g=[...Array(N)].map(()=>Array(N).fill(1));
@@ -293,7 +294,7 @@ const score=[0,0],me={k:0,d:0,dmg:0},stats=[1,2,3,4,5].map(()=>({k:0,d:0,dmg:0})
 // Сложность: меткость, темп стрельбы, реакция, урон и время разминирования ботов
 const LEVELS=[{name:'лёгкая',aim:.6,rate:1.45,react:1.1,dmg:7,defuse:7},{name:'нормальная',aim:1,rate:1,react:.6,dmg:9,defuse:7},{name:'сложная',aim:1.75,rate:.5,react:.1,dmg:15,defuse:7}];
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}try{window.storage?.set(k,String(v))?.catch?.(()=>{})}catch{}};
-let level=1;try{const v=localStorage.getItem('sandLevel');if(v!==null&&LEVELS[v])level=+v}catch{}
+let level=2;try{const v=localStorage.getItem('sandLevel');if(v!==null&&LEVELS[v])level=+v}catch{}
 const DIFF=()=>LEVELS[level],levelButtons=[0,1,2].map(i=>document.querySelector(`[data-d="${i}"]`)),markLevel=()=>levelButtons.forEach((b,i)=>b.className=i===level?'on':'');
 levelButtons.forEach((b,i)=>b.onclick=()=>{if(i===level)return;level=i;save('sandLevel',i);markLevel();resetMatch()});markLevel();
 // Убрать модель со сцены и освободить её геометрию (ball и tube общие, их не трогаем)
@@ -377,7 +378,7 @@ for(const r of tracers){S.remove(r.o);S.remove(r.hit)}tracers=[];holes.forEach(r
 full();
 bots.forEach(b=>trash(b.m));P.x=(net&&!net.host?14.5:15.5)*C;P.z=2.5*C;yaw=Math.PI;pitch=0;plant=0;mags={};equip(hp>0?wid:'ak');hp=100;cool=0;if(bomb)trash(bomb.m);bomb=null;inHand=false;loose=null;loot.visible=false;litter.forEach(removeMag);litter=[];lastRel=0;carrier=guest()?null:pal&&Math.random()<.5?'guest':'host';defuser=null;defuse=0;kick=rec=sway=spray=0;firing=false;
 bots=[];const spawn=[[9,17],[10,17],[11,17],[12,17],[11,18]];
-['Б','Б','А','А','Окно'].forEach((role,id)=>{const[x,z]=spawn[id],{m,legs,rifle,arms}=soldier(),w=guest()?hostGuns?.[id]||'ak':botGun(role);armBot(m,rifle,arms,w);m.rotation.order='YXZ';S.add(m);const bot={m,legs,w,id,x:(x+.5)*C,z:(z+.5)*C,hp:100,wait:1,goal:null,phase:0,strafe:0};m.position.set(bot.x,hy(bot.x,bot.z),bot.z);bots.push(bot)});
+['Б','Б','А','А','Окно'].forEach((role,id)=>{const[x,z]=spawn[id],{m,legs,rifle,arms}=soldier(),w=guest()?hostGuns?.[id]||'ak':botGun(role);armBot(m,rifle,arms,w);m.rotation.order='YXZ';S.add(m);const bot={m,legs,w,id,role,x:(x+.5)*C,z:(z+.5)*C,hp:100,wait:1,goal:null,phase:0,strafe:0};m.position.set(bot.x,hy(bot.x,bot.z),bot.z);bots.push(bot)});
 board.hp=1;board.m.visible=true;run=true;setPause(false);$('menu').style.display='none';if(pal){pal.hp=100;pal.plant=0;pal.tr=pal.v=null;if(net.host){pal.x=14.5*C;pal.z=2.5*C;send({t:'start',guns:bots.map(b=>b.w),level,fresh:fresh||!score[0]&&!score[1]})}}}
 function end(t,d){over=true;defuser=null;defuse=0;scoped=firing=false;score[t==='Победа'?0:1]++;closeShop(Math.max(...score)<10);
 if(Math.max(...score)>=10){matchOver=true;t=score[0]>=10?'Матч выигран':'Матч проигран';d=`Итоговый счёт ${score[0]} : ${score[1]}. Новый матч начнётся с нуля.`}send({t:'end',score,matchOver,title:t,desc:d,text:`<b>${t}</b><br>${d}`});if(!matchOver){overT=5;overText=`<b>${t}</b><br>${d}`;$('msg').style.display='block';return}run=false;$('t').textContent=t;$('d').textContent=d;$('go').textContent=matchOver?'Новый матч':'Ещё раз';$('diff').style.display=matchOver?'':'none';$('menu').style.display='';document.exitPointerLock?.()}
@@ -396,7 +397,7 @@ let hudText='',mapKey='';
 const dot=(x,z,c)=>{map.beginPath();map.arc(x*u,z*u,u*.85,0,7);map.fillStyle=c;map.fill();map.lineWidth=u*.25;map.strokeStyle='#fff';map.stroke()};
 function draw(){const x=P.x/C,z=P.z/C,alive=!spectating(),M2=net&&pal&&run&&pal.hp>0?pal.v||pal:null,key=x.toFixed(2)+','+z.toFixed(2)+alive+(M2?'m'+(M2.x/C).toFixed(2)+','+(M2.z/C).toFixed(2):'')+(bomb?bomb.x+','+bomb.z:'')+(loose?'d'+loose.x.toFixed(1)+loose.z.toFixed(1):'');if(key===mapKey)return;mapKey=key;
 map.drawImage(sheet,0,0);if(bomb)dot(bomb.x/C,bomb.z/C,'#c2412d');if(loose)dot(loose.x/C,loose.z/C,'#d9a21a');if(M2)dot(M2.x/C,M2.z/C,'#2f6fd0');if(alive)dot(x,z,'#0f7c78')}
-let last=0,frames=0,since=0;function loop(t){requestAnimationFrame(loop);frames++;if(t-since>=500){$('fps').textContent='FPS '+Math.round(frames*1000/(t-since));frames=0;since=t}const dt=Math.min((t-last)/1000,.05);last=t;
+let last=0,frames=0,since=0,lastHp=100,pain=0;function loop(t){requestAnimationFrame(loop);frames++;if(t-since>=500){$('fps').textContent='FPS '+Math.round(frames*1000/(t-since));frames=0;since=t}const dt=Math.min((t-last)/1000,.05);last=t;
 planting=false;chatTick();$('hint').style.display=run&&!paused&&!TOUCH&&everLocked&&!document.pointerLockElement&&!shopOpen()&&!chatting()?'block':'none';
 if(paused&&!net){R.render(S,cam);return}
 if(over&&(overT-=dt)<=0&&!guest())start();
@@ -415,13 +416,14 @@ const here=Object.keys(sites).find(k=>{const[a,b,c,d]=sites[k],x=P.x/C,z=P.z/C;r
 $('plant').style.display=here&&hasBomb()&&hp>0?'block':'none';
 $('plant').textContent=gnd(P.x,P.z)<.01?(TOUCH?'Удерживайте кнопку «Бомба»':'Удерживайте E, чтобы заложить заряд'):'Здесь заряд ставить нельзя';
 if(planting){plant+=dt;{const n=Math.min(9,Math.floor(plant/4*10));if(n>plantTick){plantTick=n;sfx.plant(n>8?0:+CODE[n-1])}}if(plant>=4&&!guest())placeBomb(P.x,gnd(P.x,P.z),P.z,yaw)}else plant=plantTick=0;
-if(!guest()){palPlant(dt);bombTick(dt);
+if(!guest()){palPlant(dt);bombTick(dt);botTick(dt);
 }
 const left=bots.filter(b=>b.hp>0).length;if(bomb&&!over){timer-=dt;if((tick-=dt)<=0){tick=timer<10?.4:1;sfx.tick()}}
 if(defuser){if((defTick-=dt)<=0){defTick=.45;sfx.defuse()}}else defTick=0;
 if(over){{const m=`${overText}<br>Новый раунд через ${Math.ceil(overT)}`;if($('msg').innerHTML!==m)$('msg').innerHTML=m}}else if(!bomb&&freeze<=0)roundTime-=dt;if(shopOpen()&&!atSpawn())closeShop(true);if(planting)scoped=false;
 if(!over&&!guest()){if(!bomb&&hp<=0&&!(pal&&pal.hp>0))end('Поражение','Боты оказались быстрее. Используйте ящики и углы как укрытия.');else if(!left)end('Победа','Все боты побеждены.');else if(defuse>=DIFF().defuse)sfx.defused(),send({t:'sfx',n:'defused'}),end('Поражение','Боты разминировали заряд. Защищайте его после установки.');else if(bomb&&timer<=0)sfx.boom(),send({t:'sfx',n:'boom'}),end('Победа','Заряд сработал.');else if(!bomb&&roundTime<=0)end('Поражение','Время раунда вышло.')}
 const info=`${(zones.find(([,a,b,c,d])=>P.x>=a*C&&P.x<(c+1)*C&&P.z>=b*C&&P.z<(d+1)*C)||['Проход'])[0]}<br>Здоровье ${Math.max(0,hp)}<br>${W.name}: ${reload>0?'…':ammo}${atSpawn()&&!TOUCH?'<br>B — магазин':''}<br>Боты ${left}${!bomb?(hasBomb()?'<br>Бомба у вас':loose?'<br>Бомба лежит':carrier?'<br>Бомба у напарника':''):''}${bomb?`<br>Заряд ${Math.ceil(timer)} с${defuser?`<br>Разминирование ${Math.min(100,Math.round(defuse/DIFF().defuse*100))}%`:''}`:plant?`<br>Установка ${Math.round(plant/4*100)}%`:''}`;if(info!==hudText)$('hud').innerHTML=hudText=info}
+if(hp<lastHp)pain=1;lastHp=hp;pain=Math.max(0,pain-dt*2);$('hurt').style.opacity=pain;
 cam.position.set(P.x,eye+jy+gnd(P.x,P.z),P.z);kick*=Math.exp(-14*dt);if(!firing||reload>0){rec*=Math.exp(-5*dt);sway*=Math.exp(-5*dt)}
 let bx,by;{const d=Math.max(dt,.001),dist=Math.hypot(P.x-bob.x,P.z-bob.z),step=run&&dist<1?dist:0;bob.x=P.x;bob.z=P.z;bob.phase+=step*2.8;
 const amp=spring(bob.amp,jy===0&&hp>0&&!planting?Math.min(1,step/d/4):0,12,d);if(jy>0)bob.fall=vy;else if(bob.fall){bob.land.v+=Math.max(-6,Math.min(0,bob.fall))*.18;bob.fall=0}
@@ -641,8 +643,59 @@ const feet=gnd(P.x,P.z)+jy,self={x:P.x,z:P.z,y:feet,ey:feet+eye,yaw:hp<=0&&deadY
 if(guest()){send({t:'p',...self});return}
 send({t:'s',c:carrier,d:loose&&[loose.x,loose.y,loose.z,loose.fly,loose.t],host:{...self,hp},hp:pal.hp,round:roundTime,timer,defuse,def:!!defuser,board:board.hp,bomb:bomb?[bomb.x,bomb.m.position.y,bomb.z,bomb.m.rotation.y]:null,
 bots:bots.map(b=>[b.x,b.z,b.m.rotation.y,b.hp,b.m.scale.y,b.sneak?1:0]),mine:friend,theirs:me,stats})}
-function damageBot(best,dm,marks,byMate){if(best.hp<=0)return;const st=stats[best.id],who=byMate?friend:me;who.dmg+=Math.min(dm,best.hp);best.hp-=dm;if(best.hp>0)return;
+function damageBot(best,dm,marks,byMate){if(best.hp<=0)return;const st=stats[best.id],who=byMate?friend:me;who.dmg+=Math.min(dm,best.hp);best.hp-=dm;const s=byMate?pal:P;if(s)best.alert={x:s.x,z:s.z,age:0};if(best.hp>0)return;
 who.k++;st.d++;S.remove(best.m);const n='Бот '+(best.id+1);feed(byMate?mateName():myName(),n,marks,!byMate);send({t:'feed',a:byMate?'Вы':'Напарник',v:n,marks,own:byMate})}
+// ---------- Боты: ходят, стреляют и разминируют. Считает одиночная игра или хост ----------
+const cid=(x,z)=>Math.floor(z/C)*N+Math.floor(x/C),mid=i=>({x:(i%N+.5)*C,z:(Math.floor(i/N)+.5)*C});
+let graph=null,graphFor=-1,roundAge=0;
+function links(){if(graph&&graphFor===board.hp)return graph;graphFor=board.hp;
+const ok=(x,z)=>cell(x,z)===0&&free(x,z,null,.3);
+return graph=[...Array(N*N)].map((_,i)=>{const a=mid(i),out=[];if(!ok(a.x,a.z))return out;
+for(const[dx,dz]of[[1,0],[-1,0],[0,1],[0,-1]]){const at=k=>({x:a.x+dx*C*k,z:a.z+dz*C*k});let good=true,py=hy(a.x,a.z);
+for(let k=.1;k<=1.001;k+=.1){const p=at(k),y=hy(p.x,p.z);if(!ok(p.x,p.z)||Math.abs(y-py)>.45){good=false;break}py=y}
+if(good)out.push(i+dx+dz*N)}return out})}
+// первая клетка на кратчайшем пути; если прямо туда не пройти, идём к ближайшей достижимой
+function step(from,to){const G=links(),prev=new Int16Array(N*N).fill(-1),q=[from],t=mid(to);prev[from]=from;let best=from,bd=1e9;
+for(let h=0;h<q.length;h++){const i=q[h],p=mid(i),d=Math.hypot(p.x-t.x,p.z-t.z);if(d<bd){bd=d;best=i}if(i===to)break;for(const j of G[i])if(prev[j]<0){prev[j]=i;q.push(j)}}
+while(best!==from&&prev[best]!==from)best=prev[best];return best}
+const AI=[{speed:1.8,hit:.4},{speed:2.5,hit:.42},{speed:3.5,hit:.45}];
+const POSTS={'А':[[19,11],[23,10],[21,13],[18,9]],'Б':[[4,6],[2,8],[6,9],[3,11]],'Окно':[[10,14],[10,7],[13,14]]};
+function hurt(t,dm,b){const host=t.who==='host';if(host){if(hp<=0)return;hp=Math.max(0,hp-dm)}else{if(pal.hp<=0)return;pal.hp=Math.max(0,pal.hp-dm)}
+if(host?hp>0:pal.hp>0)return;const n='Бот '+(b.id+1);stats[b.id].k++;(host?me:friend).d++;
+feed(n,host?myName():mateName(),[b.w],false);send({t:'feed',a:n,v:host?'Напарник':'Вы',marks:[b.w],own:false})}
+function botShoot(b,t,d){const w=b.w,L0=DIFF(),gap={ak:.22,deagle:.55,awp:1.8}[w]*L0.rate;b.cool=gap*(.85+Math.random()*.3);
+const chance=clamp(AI[level].hit*L0.aim*(1-d/80),.08,.85)*(t.moving?.75:1)*(t.low?.85:1),hit=Math.random()<chance;
+const dx=(t.x-b.x)/d,dz=(t.z-b.z)/d,from=muzzle(b.x,hy(b.x,b.z),b.z,dx,dz,TIP[w]),miss=()=>hit?0:(Math.random()-.5)*1.6;
+const to={x:t.x+miss(),y:t.feet+(t.low?.7:1.15)+miss()*.5,z:t.z+miss()};
+tracer(from,to,theirs,theirs);send({t:'tr',bot:1,a:from,b:to});const e=ear();sfx.shot(.6*near(Math.hypot(e.x-b.x,e.z-b.z)));
+if(hit)hurt(t,Math.min(100,L0.dmg*{ak:1,deagle:2.4,awp:6}[w]),b)}
+function walk(b,goal,dt){const from=cid(b.x,b.z),to=cid(goal.x,goal.z);let n=mid(step(from,to));
+if(from===to)n=goal;const dx=n.x-b.x,dz=n.z-b.z,d=Math.hypot(dx,dz);if(d<.08)return false;
+const v=Math.min(d,AI[level].speed*dt),nx=b.x+dx/d*v,nz=b.z+dz/d*v;
+if(free(nx,nz,null,.25)){b.x=nx;b.z=nz}else{const c=mid(from),cx=c.x-b.x,cz=c.z-b.z,l=Math.hypot(cx,cz)||1;b.x+=cx/l*Math.min(l,v);b.z+=cz/l*Math.min(l,v)}
+b.face=Math.atan2(-dx,-dz);return true}
+let lastSeen={};
+function botTick(dt){if(over||freeze>0){roundAge=0;return}roundAge+=dt;
+const people=[];const add=(who,x,z,feet,low)=>{const o=lastSeen[who],moving=!!o&&Math.hypot(x-o.x,z-o.z)>dt;lastSeen[who]={x,z};people.push({who,x,z,feet,low,moving})};
+if(hp>0)add('host',P.x,P.z,gnd(P.x,P.z)+jy,!!low());if(pal&&pal.hp>0)add('guest',pal.x,pal.z,pal.y||0,pal.low);
+let working=null;
+for(const b of bots){if(b.hp<=0)continue;const y=hy(b.x,b.z)+1.6;let t=null,td=1e9;
+for(const p of people){const d=Math.hypot(p.x-b.x,p.z-b.z);if(d<td&&(p.who==='host'?hp:pal.hp)>0&&sees(b,y,p,p.feet+(p.low?.9:1.4))){t=p;td=d}}
+b.cool=Math.max(0,(b.cool||0)-dt);let turnTo=null;
+if(t){b.seen=(b.seen||0)+dt;b.alert={x:t.x,z:t.z,age:0};turnTo=Math.atan2(b.x-t.x,b.z-t.z);
+if(b.seen>=DIFF().react&&b.cool<=0)botShoot(b,t,Math.max(.1,td));
+// на сложной стреляют и смещаются вбок, чтобы в них было труднее попасть
+if(level===2&&b.w!=='awp'){if((b.side||0)===0||Math.random()<dt*1.5)b.side=Math.random()<.5?-1:1;const v=1.6*dt*b.side,l=Math.max(.1,td),nx=b.x-(t.z-b.z)/l*v,nz=b.z+(t.x-b.x)/l*v;if(free(nx,nz,null,.3)&&Math.abs(hy(nx,nz)-hy(b.x,b.z))<.2){b.x=nx;b.z=nz}else b.side=-b.side}}
+else{b.seen=0;let goal=null;
+if(b.alert&&(b.alert.age+=dt)>6)b.alert=null;
+if(bomb){goal=bomb;if(Math.hypot(bomb.x-b.x,bomb.z-b.z)<1.6){goal=null;if(!working)working=b;turnTo=Math.atan2(b.x-bomb.x,b.z-bomb.z)}}
+else if(b.alert)goal=b.alert;
+else if(level===2&&roundAge>8&&people.length){goal=people.reduce((m,p)=>Math.hypot(p.x-b.x,p.z-b.z)<Math.hypot(m.x-b.x,m.z-b.z)?p:m)}
+else{const list=POSTS[b.role];if(!b.post||Math.hypot(b.post.x-b.x,b.post.z-b.z)<.6){const[x,z]=list[Math.floor(Math.random()*list.length)];b.post={x:(x+.5)*C,z:(z+.5)*C};b.tries=0}else if((b.tries+=dt)>15)b.post=null;goal=b.post}
+if(goal&&walk(b,goal,dt))turnTo=b.face;else if(b.alert&&!bomb)b.alert=null}
+if(turnTo!==null)b.m.rotation.y=turn(b.m.rotation.y,turnTo,Math.min(1,14*dt));
+b.m.position.x=b.x;b.m.position.z=b.z}
+if(working){defuser=working;defuse+=dt}else{defuser=null;defuse=0}}
 function placeBomb(x,y,z,ry){if(bomb)return;sfx.planted();send({t:'sfx',n:'planted'});tick=1;bomb={x,z,...bombModel()};bomb.m.position.set(x,y,z);bomb.m.rotation.y=ry;bomb.show(9);S.add(bomb.m);timer=40;}
 // Напарник-гость тоже может заложить заряд
 function palPlant(dt){if(!pal)return;if(!bomb&&!over&&pal.hp>0&&pal.planting&&carrier==='guest'){if((pal.plant+=dt)>=4)placeBomb(pal.x,pal.y,pal.z,pal.yaw)}else pal.plant=0}
@@ -667,7 +720,7 @@ async function toggleMic(){if(micBusy)return;if(micTrack){micOff();return}
 if(!mate||!voiceLine){chatLine('Игра','микрофон заработает, когда подключится друг');return}
 micBusy=true;const line=voiceLine;try{const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}),track=stream.getAudioTracks()[0];
 if(line!==voiceLine)track.stop();else{await line.sender.replaceTrack(track);micTrack=track;track.onended=micOff}}
-catch{chatLine('Игра','нет доступа к микрофону, разрешите его в браузере')}micBusy=false;showMic()}
+catch(e){const why={NotAllowedError:/system/i.test(e.message)?'микрофон запрещён в настройках Windows':'микрофон запрещён браузером или сайтом',NotFoundError:'микрофон не найден',NotReadableError:'микрофон занят или не отвечает'}[e?.name]||'не удалось включить микрофон';chatLine('Игра',why+' ('+(e?.name||'?')+')')}micBusy=false;showMic()}
 const playVoice=()=>{if($('voice').srcObject)$('voice').play()?.catch?.(()=>{})};
 function hearVoice(e){$('voice').srcObject=new MediaStream([e.track]);playVoice()}
 // если браузер не дал включить звук сразу, пробуем после нажатия
