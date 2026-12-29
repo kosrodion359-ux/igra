@@ -59,7 +59,7 @@ button{font:inherit;color:var(--i);background:var(--p);border:2px solid var(--i)
 </style></head><body>
 <div id="hud" class="u"></div><canvas id="map" width="28" height="28"></canvas><div id="x">+</div><div id="fps" class="u">FPS …</div>
 <div id="top" class="u"></div><div id="board" class="u"></div><div id="plant" class="u">Удерживайте E, чтобы заложить заряд</div>
-<div id="touch"><div id="stick"><i></i></div><button data-a="fire">Огонь</button><button data-a="jump">Прыжок</button><button data-a="crouch">Присесть</button><button data-a="reload">Патроны</button><button data-a="scope">Прицел</button><button data-a="plant">Бомба</button><button data-a="shop">Магазин</button><button data-a="throw">Бросить</button><button data-a="pause">II</button><button data-a="table">Счёт</button><button data-a="chat">Чат</button></div><button id="mic"></button><audio id="voice" autoplay></audio><div id="chat"><div id="chatlog"></div><div id="chatrow"><input id="chatin" maxlength="120" placeholder="Сообщение" autocomplete="off" enterkeyhint="send"><button id="chatsend">Отпр.</button></div></div><div id="slots"><button id="s1"></button><button id="s5"><svg viewBox="0 0 30 20"><path d="M2 6h26v12H2zM6 2h18v3H6z"/><path fill="#ff3b2a" d="M20 8h4v3h-4z"/><path fill="var(--p)" d="M6 9h10v4H6z"/></svg><b>5</b></button></div><div id="scope"><i></i><i></i></div><div id="feed"></div><div id="ammo" class="u"></div><div id="msg" class="u"></div><div id="shop" class="u"><b>Магазин</b><button data-w="ak">1. Калаш — $2900</button><button data-w="deagle">2. Дигл — $700</button><button data-w="awp">3. АВП — $4750</button></div><div id="pause"><div class="u"><h2>Пауза</h2><label>Чувствительность мыши: <b id="sv2"></b><input id="sens2" type="range" min="0.2" max="3" step="0.05"></label><button id="resume">Продолжить</button><button id="home">В главное меню</button></div></div><div id="menu"><h2 id="t">Песчаный квартал · версия 54</h2><p id="d">Заложите бомбу на А или Б или убейте всех ботов.</p><label id="nl">Ваш ник<input id="nick" maxlength="12" placeholder="Придумайте ник" autocomplete="off"></label><label id="sl">Чувствительность мыши: <b id="sv">1.00</b><input id="sens" type="range" min="0.2" max="3" step="0.05" value="1"></label><div id="diff"><button data-d="0">Лёгкая</button><button data-d="1">Нормальная</button><button data-d="2">Сложная</button></div><div id="mp"><b>Вдвоём против ботов</b><button id="mk">Создать приглашение</button><div><input id="code" placeholder="Вставьте код друга"><button id="join">Принять код</button></div><div id="outbox" style="display:none"><input id="out" readonly><button id="copy">Копировать</button></div><p id="netinfo"></p><details id="relay"><summary>Сервер-посредник (TURN)</summary><input id="turl" placeholder="Адрес:порт" autocapitalize="off" autocomplete="off"><input id="tuser" placeholder="Логин" autocapitalize="off" autocomplete="off"><input id="tpass" placeholder="Пароль" autocapitalize="off" autocomplete="off"><label id="ronly"><input id="tonly" type="checkbox"> Только через посредника (для VPN)</label><button id="tcheck">Проверить посредника</button><p id="tinfo"></p></details></div><button id="go">Играть</button></div>
+<div id="touch"><div id="stick"><i></i></div><button data-a="fire">Огонь</button><button data-a="jump">Прыжок</button><button data-a="crouch">Присесть</button><button data-a="reload">Патроны</button><button data-a="scope">Прицел</button><button data-a="plant">Бомба</button><button data-a="shop">Магазин</button><button data-a="throw">Бросить</button><button data-a="pause">II</button><button data-a="table">Счёт</button><button data-a="chat">Чат</button></div><button id="mic"></button><audio id="voice" autoplay></audio><div id="chat"><div id="chatlog"></div><div id="chatrow"><input id="chatin" maxlength="120" placeholder="Сообщение" autocomplete="off" enterkeyhint="send"><button id="chatsend">Отпр.</button></div></div><div id="slots"><button id="s1"></button><button id="s5"><svg viewBox="0 0 30 20"><path d="M2 6h26v12H2zM6 2h18v3H6z"/><path fill="#ff3b2a" d="M20 8h4v3h-4z"/><path fill="var(--p)" d="M6 9h10v4H6z"/></svg><b>5</b></button></div><div id="scope"><i></i><i></i></div><div id="feed"></div><div id="ammo" class="u"></div><div id="msg" class="u"></div><div id="shop" class="u"><b>Магазин</b><button data-w="ak">1. Калаш — $2900</button><button data-w="deagle">2. Дигл — $700</button><button data-w="awp">3. АВП — $4750</button></div><div id="pause"><div class="u"><h2>Пауза</h2><label>Чувствительность мыши: <b id="sv2"></b><input id="sens2" type="range" min="0.2" max="3" step="0.05"></label><button id="resume">Продолжить</button><button id="home">В главное меню</button></div></div><div id="menu"><h2 id="t">Песчаный квартал · версия 55</h2><p id="d">Заложите бомбу на А или Б или убейте всех ботов.</p><label id="nl">Ваш ник<input id="nick" maxlength="12" placeholder="Придумайте ник" autocomplete="off"></label><label id="sl">Чувствительность мыши: <b id="sv">1.00</b><input id="sens" type="range" min="0.2" max="3" step="0.05" value="1"></label><div id="diff"><button data-d="0">Лёгкая</button><button data-d="1">Нормальная</button><button data-d="2">Сложная</button></div><div id="mp"><b>Вдвоём против ботов</b><button id="mk">Создать приглашение</button><div><input id="code" placeholder="Вставьте код друга"><button id="join">Принять код</button></div><div id="outbox" style="display:none"><input id="out" readonly><button id="copy">Копировать</button></div><p id="netinfo"></p><details id="relay"><summary>Сервер-посредник (TURN)</summary><input id="turl" placeholder="Адрес:порт" autocapitalize="off" autocomplete="off"><input id="tuser" placeholder="Логин" autocapitalize="off" autocomplete="off"><input id="tpass" placeholder="Пароль" autocapitalize="off" autocomplete="off"><label id="ronly"><input id="tonly" type="checkbox"> Только через посредника (для VPN)</label><button id="tcheck">Проверить посредника</button><p id="tinfo"></p></details></div><button id="go">Играть</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const N=28,C=2.3,K=C/3,g=[...Array(N)].map(()=>Array(N).fill(1));
@@ -221,6 +221,7 @@ function move(p,dx,dz){const ok=(x,z)=>free(x,z,p)&&(crates.some(k=>cheb(x,z,k)<
 let net=null,mate=null;const friend={k:0,d:0,dmg:0};
 const P={x:0,z:0},$=id=>document.getElementById(id),keys={};let yaw=0,pitch=0,hp,ammo,reload,cool,bots=[],run=false,plant=0,bomb=null,timer,planting=false,defuser=null,defuse=0,firing=false;
 // Прыжок, присед и звуки (всё синтезируется кодом)
+let eyeV=0;const bob={x:0,z:0,phase:0,fall:0,amp:{x:0,v:0},lift:{x:0,v:0},land:{x:0,v:0}};
 let jy=0,vy=0,eye=1.5,walked=0,tick=0,defTick=0,plantTick=0,ac=null,noiseBuf;
 let mx=0,mz=0;const TOUCH=!!globalThis.matchMedia?.('(pointer:coarse)').matches;
 const low=()=>keys.KeyC||keys.ControlLeft||keys.ControlRight;
@@ -248,8 +249,23 @@ function segment(o,a,b,r){const d=new THREE.Vector3(a[0]-b[0],a[1]-b[1],a[2]-b[2
 function poseArm(a,s,e,h){segment(a.up,s,e,.085);segment(a.fore,e,h,.072);a.elbow.position.set(e[0],e[1],e[2]);a.hand.position.set(h[0],h[1],h[2])}
 // Фазы перезарядки по доле от 0 до 1
 const ramp=(p,a,b)=>Math.max(0,Math.min(1,(p-a)/(b-a))),phases=p=>({tilt:ramp(p,0,.15)*(1-ramp(p,.84,1)),reach:ramp(p,.06,.18)*(1-ramp(p,.78,.9)),out:ramp(p,.24,.42)*(1-ramp(p,.48,.7)),gone:p>=.2&&p<.45,bolt:ramp(p,.86,.92)*(1-ramp(p,.93,1))});
+// Пружина: мягкий разгон и торможение при любом FPS
+function spring(s,to,w,dt){const d=s.x-to,e=Math.exp(-w*dt),t=(s.v+w*d)*dt;s.x=to+(d+t)*e;s.v=(s.v-w*t)*e;return s.x}
+const val=()=>({x:0,v:0}),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k;
+// Ноги: шаг, бег, присед, прыжок и колено при установке. Возвращает высоту и наклон корпуса
+function gait(o,legs,x,z,dt,crouch,air,kneel){const a=o.anim||(o.anim={x,z,phase:0,speed:val(),c:val(),air:val(),kn:val()}),d=Math.max(dt,.001),dist=Math.hypot(x-a.x,z-a.z),step=dist<1?dist:0;a.x=x;a.z=z;
+const sp=Math.max(0,spring(a.speed,step/d,14,d)),c=spring(a.c,crouch?1:0,15,d),j=spring(a.air,air?1:0,18,d),kn=spring(a.kn,kneel?1:0,14,d),go=Math.min(1,sp/2)*(1-j)*(1-kn),sprint=clamp(sp-2.8,0,1)*(1-c);
+a.phase+=step*(3.2-.8*sprint);let drop=0;
+legs.forEach((l,i)=>{const q=a.phase+i*Math.PI;let h=Math.sin(q)*(.45+.3*sprint-.1*c)*go+c,b=Math.max(0,Math.cos(q))**2*(.7+.7*sprint)*go+1.9*c;
+h=lerp(lerp(h,i?.25:.6,j),i?-.1:1.5,kn);b=lerp(lerp(b,i?.7:1.1,j),i?1.45:1.5,kn);l.rotation.x=h;l.userData.knee.rotation.x=-b;drop=Math.max(drop,.4*Math.cos(h)+.42*Math.cos(h-b))});
+return{y:(drop-.82)*(1-j),lean:-.14*sprint*go-.1*c*(1-kn),kn}}
+// Движение по сети: показываем с запасом 90 мс и плавно достраиваем между пакетами
+const track=()=>({s:[],off:Infinity});
+function push(t,o,at,now){const l=t.s[t.s.length-1];if(l&&(now-l.got>500||at<l.at)){t.s=[];t.off=Infinity}at=at??now;t.off=Math.min(now-at,t.off+.5);t.s.push({...o,at,got:now});if(t.s.length>40)t.s.shift()}
+function read(t,now){const s=t.s;if(!s.length)return null;const at=now-t.off-90;let i=s.length-1;while(i>0&&s[i].at>at)i--;const a=s[i],b=s[i+1]||a;let k=b===a?0:clamp((at-a.at)/(b.at-a.at||1),0,1);if(Math.hypot(b.x-a.x,b.z-a.z)>2)k=1;
+return{x:lerp(a.x,b.x,k),y:lerp(a.y,b.y,k),z:lerp(a.z,b.z,k),yaw:turn(a.yaw,b.yaw,k),air:(k<.5?a:b).air}}
 function soldier(){const m=new THREE.Group(),legs=[-1,1].map(i=>{const l=new THREE.Group();l.position.set(i*.14,.82,0);m.add(l);
-part(tube,BM.pants,.12,.42,.12,0,-.2,0,l);part(ball,BM.pouch,.095,.08,.095,0,-.4,-.05,l);part(tube,BM.pants,.095,.36,.095,0,-.57,0,l);box(.18,.14,.3,BM.boot,0,-.75,-.05,l);return l});
+part(tube,BM.pants,.12,.42,.12,0,-.2,0,l);const k=new THREE.Group();k.position.y=-.4;l.add(k);l.userData.knee=k;part(ball,BM.pouch,.095,.08,.095,0,0,-.05,k);part(tube,BM.pants,.095,.36,.095,0,-.17,0,k);box(.18,.14,.3,BM.boot,0,-.35,-.05,k);return l});
 box(.42,.14,.28,BM.boot,0,.85,0,m);part(tube,BM.cloth,.27,.54,.18,0,1.16,0,m);box(.46,.38,.36,BM.vest,0,1.18,0,m);
 for(const i of[-1,0,1])box(.12,.16,.07,BM.pouch,i*.14,1.07,-.2,m);box(.32,.34,.14,BM.pouch,0,1.19,.24,m);
 for(const i of[-1,1])part(ball,BM.cloth,.12,.11,.12,i*.29,1.35,0,m);
@@ -312,9 +328,9 @@ if(!bare){hand(p,.005,-.19,.16);hand(sup,-.02,-.12,-.4);arm(p,.03,-.23,.21,.35,.
 const GUNS={ak:gun,deagle:model(deagleModel),awp:model(awpModel)};
 for(const o of Object.values(GUNS)){const u=o.userData;u.mag0=u.mag.position.clone();u.sup0=u.sup.position.clone()}
 // Перезарядка от первого лица: наклон, старый магазин вниз, новый на место, затвор
-function animGun(id,p,walk){const o=GUNS[id],u=o.userData,f=phases(p),[dx,dy,dz]=u.delta,drop=f.out*.5;
+function animGun(id,p,bx,by){const o=GUNS[id],u=o.userData,f=phases(p),[dx,dy,dz]=u.delta,drop=f.out*.5;
 u.mag.visible=!f.gone;u.mag.position.set(u.mag0.x,u.mag0.y-(p<.2?0:drop),u.mag0.z);u.sup.position.set(u.sup0.x+dx*f.reach,u.sup0.y+dy*f.reach-drop,u.sup0.z+dz*f.reach);
-o.position.set(.09+walk,-.12+Math.abs(walk)-f.tilt*.02,-.2+kick*.035+f.bolt*.025);o.rotation.set(kick*.09+f.tilt*.22,f.tilt*.2,f.tilt*.55)}
+o.position.set(.09+bx,-.12+by-f.tilt*.02,-.2+kick*.035+f.bolt*.025);o.rotation.set(kick*.09+f.tilt*.22,f.tilt*.2,f.tilt*.55)}
 // Установка: пачка опускается, палец набирает код, в конце жмёт красную кнопку
 const ease=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const slow=()=>keys.ShiftLeft||keys.ShiftRight;
@@ -348,17 +364,17 @@ document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>buy(b.dataset.w))
 oncontextmenu=e=>e.preventDefault();
 onmousedown=e=>{if(e.button===2&&run&&hp>0&&!inHand&&wid==='awp'&&reload<=0&&!shopOpen())scoped=!scoped};
 function start(){const fresh=matchOver;clearTimeout(next);$('msg').style.display='none';closeShop();over=false;roundTime=60;freeze=5;initAudio();if(matchOver)resetMatch();
-for(const r of tracers){S.remove(r.o);S.remove(r.hit)}tracers=[];holes.forEach(removeHole);holes=[];jy=vy=walked=tick=defTick=plantTick=0;eye=1.5;
+for(const r of tracers){S.remove(r.o);S.remove(r.hit)}tracers=[];holes.forEach(removeHole);holes=[];jy=vy=walked=tick=defTick=plantTick=0;eye=1.5;eyeV=bob.fall=0;for(const k of[bob.amp,bob.lift,bob.land])k.x=k.v=0;
 full();
 bots.forEach(b=>trash(b.m));P.x=(net&&!net.host?14.5:15.5)*C;P.z=2.5*C;yaw=Math.PI;pitch=0;plant=0;mags={};equip(hp>0?wid:'ak');hp=100;cool=0;if(bomb)trash(bomb.m);bomb=null;inHand=false;loose=null;loot.visible=false;litter.forEach(removeMag);litter=[];lastRel=0;carrier=guest()?null:pal&&Math.random()<.5?'guest':'host';defuser=null;defuse=0;kick=rec=sway=spray=0;firing=false;
 bots=[];const spawn=[[9,17],[10,17],[11,17],[12,17],[11,18]];
-['Б','Б','А','А','Окно'].forEach((role,id)=>{const[x,z]=spawn[id],{m,legs,rifle,arms}=soldier(),w=guest()?hostGuns?.[id]||'ak':botGun(role);armBot(m,rifle,arms,w);S.add(m);const bot={m,legs,w,id,x:(x+.5)*C,z:(z+.5)*C,hp:100,wait:1,goal:null,phase:0,strafe:0};m.position.set(bot.x,hy(bot.x,bot.z),bot.z);bots.push(bot)});
-board.hp=1;board.m.visible=true;run=true;setPause(false);$('menu').style.display='none';if(pal){pal.hp=100;pal.plant=0;if(net.host){pal.x=14.5*C;pal.z=2.5*C;send({t:'start',guns:bots.map(b=>b.w),level,fresh:fresh||!score[0]&&!score[1]})}}}
+['Б','Б','А','А','Окно'].forEach((role,id)=>{const[x,z]=spawn[id],{m,legs,rifle,arms}=soldier(),w=guest()?hostGuns?.[id]||'ak':botGun(role);armBot(m,rifle,arms,w);m.rotation.order='YXZ';S.add(m);const bot={m,legs,w,id,x:(x+.5)*C,z:(z+.5)*C,hp:100,wait:1,goal:null,phase:0,strafe:0};m.position.set(bot.x,hy(bot.x,bot.z),bot.z);bots.push(bot)});
+board.hp=1;board.m.visible=true;run=true;setPause(false);$('menu').style.display='none';if(pal){pal.hp=100;pal.plant=0;pal.tr=pal.v=null;if(net.host){pal.x=14.5*C;pal.z=2.5*C;send({t:'start',guns:bots.map(b=>b.w),level,fresh:fresh||!score[0]&&!score[1]})}}}
 function end(t,d){over=true;defuser=null;defuse=0;scoped=firing=false;score[t==='Победа'?0:1]++;closeShop(Math.max(...score)<10);
 if(Math.max(...score)>=10){matchOver=true;t=score[0]>=10?'Матч выигран':'Матч проигран';d=`Итоговый счёт ${score[0]} : ${score[1]}. Новый матч начнётся с нуля.`}send({t:'end',score,matchOver,title:t,desc:d,text:`<b>${t}</b><br>${d}`});if(!matchOver){overT=5;overText=`<b>${t}</b><br>${d}`;$('msg').style.display='block';return}run=false;$('t').textContent=t;$('d').textContent=d;$('go').textContent=matchOver?'Новый матч':'Ещё раз';$('diff').style.display=matchOver?'':'none';$('menu').style.display='';document.exitPointerLock?.()}
 function shoot(){if(cool>0||reload>0)return;if(cool<-.3||reload>0)spray=0;cool=W.delay;ammo--;sfx.shot();if(!W.auto)firing=false;
 const air=jy>0||vy>0,ang=yaw+sway+(wid==='awp'&&!scoped?(Math.random()-.5)*(air?.8:.34):0)+(air?(Math.random()-.5)*.22:0),aimP0=pitch+rec+(air?.02+(Math.random()-.5)*.16:0)+(wid==='awp'&&!scoped?(Math.random()-.5)*(air?.4:.14):0),aimP=Math.max(-1.55,Math.min(1.55,aimP0)),fx=-Math.sin(ang),fz=-Math.cos(ang);let best=null,bd=99,head=false,leg=false;
-for(const b of bots){const dx=b.x-P.x,dz=b.z-P.z,d=dx*fx+dz*fz,side=Math.abs(dx*fz-dz*fx),y=eye+jy+gnd(P.x,P.z)-hy(b.x,b.z)+Math.tan(aimP)*d;if(b.hp>0&&d>0&&d<bd&&side<(y>=1.47*b.m.scale.y?.19:y>=.85*b.m.scale.y?.34:.26)&&y>0&&y<1.85*b.m.scale.y&&sees(P,gnd(P.x,P.z)+eye+jy,b,hy(b.x,b.z)+y)){best=b;bd=d;head=y>=1.47*b.m.scale.y;leg=y<.85*b.m.scale.y}}
+for(const b of bots){const q=guest()?b.m.position:b,dx=q.x-P.x,dz=q.z-P.z,d=dx*fx+dz*fz,side=Math.abs(dx*fz-dz*fx),y=eye+jy+gnd(P.x,P.z)-hy(q.x,q.z)+Math.tan(aimP)*d;if(b.hp>0&&d>0&&d<bd&&side<(y>=1.47*b.m.scale.y?.19:y>=.85*b.m.scale.y?.34:.26)&&y>0&&y<1.85*b.m.scale.y&&sees(P,gnd(P.x,P.z)+eye+jy,q,hy(q.x,q.z)+y)){best=b;bd=d;head=y>=1.47*b.m.scale.y;leg=y<.85*b.m.scale.y}}
 {const rx=Math.cos(ang),rz=-Math.sin(ang),eh=gnd(P.x,P.z)+eye+jy,up=Math.tan(aimP),n=Math.hypot(1,up),from={x:P.x+fx*.55+rx*.13,y:eh-.12+up*.55,z:P.z+fz*.55+rz*.13};
 const to=best?{x:P.x+fx*bd,y:eh+up*bd,z:P.z+fz*bd}:reach({x:P.x,y:eh,z:P.z},{x:fx/n,y:up/n,z:fz/n});tracer(from,to,mine,best?blood:mine);send({t:'tr',a:from,b:to});if(!best)addHole({x:P.x,y:eh,z:P.z},to);if(!best&&plank(to.x,to.z)){if(guest())send({t:'board'});else breakBoard()}}
 if(best){const dm=head?100:leg&&W.leg||W.dmg,marks=[air&&'jump',wid,wid==='awp'&&!scoped&&'noscope',head&&'head'].filter(Boolean);if(head){tone(2100,.16,.09,0,'triangle');tone(2800,.1,.12,.05,'triangle')}if(guest())send({t:'hit',id:best.id,dm,marks});else damageBot(best,dm,marks,false)}
@@ -382,7 +398,7 @@ let f=(keys.KeyW?1:0)-(keys.KeyS?1:0)+mz,s=(keys.KeyD?1:0)-(keys.KeyA?1:0)+mx;pl
 const l=Math.max(1,Math.hypot(f,s)),v=(onSill(P.x,P.z)||(low()&&jy===0)?1.4:slow()?2.6:4)*dt/l,ox0=P.x,oz0=P.z;
 move(P,(-Math.sin(yaw)*f+Math.cos(yaw)*s)*v,(-Math.cos(yaw)*f-Math.sin(yaw)*s)*v);
 {const rise=gnd(P.x,P.z)-gnd(ox0,oz0);if(Math.abs(rise)>.3){if(rise>jy)eye=Math.max(.7,eye-(rise-jy));jy=Math.max(0,jy-rise);if(!jy)vy=0}}
-eye+=((hp<=0?.3:low()||planting||onSill(P.x,P.z)?1:1.5)-eye)*Math.min(1,12*dt);
+{const s={x:eye,v:eyeV};eye=spring(s,hp<=0?.3:low()||planting||onSill(P.x,P.z)?1:1.5,18,dt);eyeV=s.v}
 if(jy>0||vy>0){vy-=12*dt;jy+=vy*dt;if(jy<=0){jy=vy=0;sfx.step(.45)}}
 else if((walked+=Math.hypot(P.x-ox0,P.z-oz0))>1.7){walked=0;sfx.step(low()||slow()?.07:.32)}
 if(firing&&!planting&&!inHand&&hp>0)shoot();
@@ -398,11 +414,13 @@ if(over){{const m=`${overText}<br>Новый раунд через ${Math.ceil(o
 if(!over&&!guest()){if(!bomb&&hp<=0&&!(pal&&pal.hp>0))end('Поражение','Боты оказались быстрее. Используйте ящики и углы как укрытия.');else if(!left)end('Победа','Все боты побеждены.');else if(defuse>=DIFF().defuse)sfx.defused(),send({t:'sfx',n:'defused'}),end('Поражение','Боты разминировали заряд. Защищайте его после установки.');else if(bomb&&timer<=0)sfx.boom(),send({t:'sfx',n:'boom'}),end('Победа','Заряд сработал.');else if(!bomb&&roundTime<=0)end('Поражение','Время раунда вышло.')}
 const info=`${(zones.find(([,a,b,c,d])=>P.x>=a*C&&P.x<(c+1)*C&&P.z>=b*C&&P.z<(d+1)*C)||['Проход'])[0]}<br>Здоровье ${Math.max(0,hp)}<br>${W.name}: ${reload>0?'…':ammo}${atSpawn()&&!TOUCH?'<br>B — магазин':''}<br>Боты ${left}${!bomb?(hasBomb()?'<br>Бомба у вас':loose?'<br>Бомба лежит':carrier?'<br>Бомба у напарника':''):''}${bomb?`<br>Заряд ${Math.ceil(timer)} с${defuser?`<br>Разминирование ${Math.min(100,Math.round(defuse/DIFF().defuse*100))}%`:''}`:plant?`<br>Установка ${Math.round(plant/4*100)}%`:''}`;if(info!==hudText)$('hud').innerHTML=hudText=info}
 cam.position.set(P.x,eye+jy+gnd(P.x,P.z),P.z);kick*=Math.exp(-14*dt);if(!firing||reload>0){rec*=Math.exp(-5*dt);sway*=Math.exp(-5*dt)}
-const walk=!planting&&freeze<=0&&(keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD||mx||mz)?Math.sin(t/90)*.006:0;
-{const rp=reload>0?1-reload/W.reload:0;if(lastRel<.2&&rp>=.2&&hp>0)dropMag(wid,P.x-Math.sin(yaw)*.45+Math.cos(yaw)*.05,cam.position.y-.35,P.z-Math.cos(yaw)*.45-Math.sin(yaw)*.05,yaw);lastRel=rp;animGun(wid,rp,walk)}
-if(inHand)scoped=false;held.visible=planting||inHand;animPlant(planting?plant/4:0);if(!planting){held.position.x+=walk*1.8;held.position.y+=Math.abs(walk)*1.8}for(const k in GUNS)GUNS[k].visible=k===wid&&!planting&&!inHand&&!scoped&&hp>0;$('scope').style.display=scoped?'block':'none';$('x').style.display=wid==='awp'?'none':'';{const f=scoped?28:75;if(cam.fov!==f){cam.fov=f;cam.updateProjectionMatrix()}}
+let bx,by;{const d=Math.max(dt,.001),dist=Math.hypot(P.x-bob.x,P.z-bob.z),step=run&&dist<1?dist:0;bob.x=P.x;bob.z=P.z;bob.phase+=step*2.8;
+const amp=spring(bob.amp,jy===0&&hp>0&&!planting?Math.min(1,step/d/4):0,12,d);if(jy>0)bob.fall=vy;else if(bob.fall){bob.land.v+=Math.max(-6,Math.min(0,bob.fall))*.18;bob.fall=0}
+bx=Math.sin(bob.phase)*.007*amp;by=Math.sin(bob.phase)**2*.006*amp+spring(bob.lift,jy>0?clamp(-vy*.004,-.015,.02):0,14,d)+spring(bob.land,0,14,d)}
+{const rp=reload>0?1-reload/W.reload:0;if(lastRel<.2&&rp>=.2&&hp>0)dropMag(wid,P.x-Math.sin(yaw)*.45+Math.cos(yaw)*.05,cam.position.y-.35,P.z-Math.cos(yaw)*.45-Math.sin(yaw)*.05,yaw);lastRel=rp;animGun(wid,rp,bx,by)}
+if(inHand)scoped=false;held.visible=planting||inHand;animPlant(planting?plant/4:0);if(!planting){held.position.x+=bx*1.8;held.position.y+=by*1.8}for(const k in GUNS)GUNS[k].visible=k===wid&&!planting&&!inHand&&!scoped&&hp>0;$('scope').style.display=scoped?'block':'none';$('x').style.display=wid==='awp'?'none':'';{const f=scoped?28:75;if(cam.fov!==f){cam.fov=f;cam.updateProjectionMatrix()}}
 if(bomb)bomb.led.visible=performance.now()%(timer<10?300:900)<150;
-cam.rotation.set(Math.min(1.57,pitch+rec),yaw+sway,0);spectate(dt);fly(dt);litterTick(dt);holeTick(dt);
+cam.rotation.set(Math.min(1.57,pitch+rec),yaw+sway,0);spectate(dt);botAnim(dt);fly(dt);litterTick(dt);holeTick(dt);
 const alive=bots.length?bots.filter(b=>b.hp>0).length:5,sec=Math.max(0,Math.ceil(roundTime)),head=`Вы ${score[0]} : ${score[1]} Боты<small>${bomb?'Заряд заложен':`Время ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`}</small><small>В живых: ${(hp>0?1:0)+(pal&&pal.hp>0?1:0)} против ${alive} · ${DIFF().name}${TOUCH?'':' · Tab: таблица'}</small>`;if(head!==topText)$('top').innerHTML=topText=head;
 $('board').style.display=keys.Tab?'block':'none';
 if(keys.Tab){const row=(n,r,cls)=>`<tr class="${cls}"><td>${n}</td><td>${r.k}</td><td>${r.d}</td><td>${r.dmg}</td></tr>`,table=`<table><tr><th>Игрок</th><th>Убийства</th><th>Смерти</th><th>Урон</th></tr>${row(myName(),me,'me')}${pal?row(mateName(),friend,pal.hp<=0?'dead':''):''}${stats.map((r,i)=>row('Бот '+(i+1),r,bots[i]&&bots[i].hp<=0?'dead':'')).join('')}</table>`;if(table!==boardText)$('board').innerHTML=boardText=table}
@@ -484,7 +502,9 @@ let i=snaps.length-1;while(i>0&&snaps[i].at>t)i--;const a=snaps[i],b=snaps[i+1]|
 for(const n of['x','z','ey','vp'])out[n]=a[n]+(b[n]-a[n])*k;return out}
 function smooth(dt){if(!net||!pal)return;const k=1-Math.exp(-32*dt),to={x:pal.x,y:pal.y||0,z:pal.z,ey:pal.ey,yaw:pal.yaw,vyaw:pal.vyaw??pal.yaw,vp:pal.vp||0,rl:pal.rl||0};let v=pal.v;
 if(!v||Math.hypot(to.x-v.x,to.z-v.z)>2)v=pal.v=to;else{for(const n of['x','y','z','ey','vp'])v[n]+=(to[n]-v[n])*k;v.yaw=turn(v.yaw,to.yaw,k);v.vyaw=turn(v.vyaw,to.vyaw,k);v.rl=to.rl<v.rl?to.rl:v.rl+(to.rl-v.rl)*k}
-if(guest())for(const b of bots){if(b.ry===undefined)continue;const p=b.m.position,far=Math.hypot(b.x-p.x,b.z-p.z)>1.5,j=far?1:k;p.x+=(b.x-p.x)*j;p.z+=(b.z-p.z)*j;p.y=hy(p.x,p.z);b.m.rotation.y=turn(b.m.rotation.y,b.ry,j)}}
+const now=performance.now(),q=pal.tr&&read(pal.tr,now);if(q)Object.assign(v,q);
+if(guest())for(const b of bots){const q=b.tr&&read(b.tr,now);if(q){b.m.position.x=q.x;b.m.position.z=q.z;b.m.rotation.y=q.yaw}}}
+function botAnim(dt){for(const b of bots){if(b.hp<=0)continue;const p=b.m.position,g=gait(b,b.legs,p.x,p.z,dt,false,false,false);p.y=hy(p.x,p.z)+g.y;b.m.rotation.x=g.lean}}
 // Куда положить тело: всегда на пол и так, чтобы оно целиком не задевало ящики и стены
 function lie(x,z,yaw){for(const r of[0,.5,1,1.5,2,2.5])for(let i=0;i<(r?8:1);i++){const X=x+Math.cos(i*Math.PI/4)*r,Z=z+Math.sin(i*Math.PI/4)*r,y=hy(X,Z);
 for(let j=0;j<8;j++){const a=yaw+j*Math.PI/4;if([0,.45,.9,1.35,1.8].every(n=>{const px=X-Math.sin(a)*n,pz=Z-Math.cos(a)*n,v=cell(px,pz);return(v===0||v===2||v===3)&&!solid(px,pz,y+.3)&&Math.abs(hy(px,pz)-y)<.4&&crates.every(k=>cheb(px,pz,k)>=HALF+.2)}))return{x:X,y:y+.2,z:Z,yaw:a}}}
@@ -497,7 +517,7 @@ if(!on)return;
 const w=GUNS[pal.w]?pal.w:'ak',v=pal.v;
 const e=sample(performance.now())||v;cam.position.set(e.x,e.ey,e.z);cam.rotation.set(e.vp,e.vyaw,0);
 held.visible=!!pal.hb;animPlant(pal.planting?pal.pp||0:0);for(const id in GUNS)GUNS[id].visible=id===w&&!pal.hb&&!pal.sc;
-animGun(w,v.rl,0);
+animGun(w,v.rl,0,0);
 $('scope').style.display=pal.sc?'block':'none';$('x').style.display=w==='awp'?'none':'';const f=pal.sc?28:75;if(cam.fov!==f){cam.fov=f;cam.updateProjectionMatrix()}
 $('plant').style.display='block';$('plant').textContent='Вы погибли. Смотрите за: '+mateName()+' · здоровье '+Math.max(0,pal.hp)}
 const guest=()=>!!net&&!net.host;
@@ -563,27 +583,23 @@ $('copy').onclick=()=>{const o=$('out'),done=()=>$('copy').textContent='Скоп
 function placeMate(dt){if(!mate||!pal)return;mate.visible=run&&!spectating();mate.rotation.order='YXZ';const v=pal.v||pal;holdPose(mate,HOLD[pal.w]?pal.w:'ak',pal.hp>0?v.rl||0:0);mate.position.set(v.x,v.y||0,v.z);mate.rotation.set(0,v.yaw,0);if(pal.hp<=0){const r=lie(v.x,v.z,v.yaw);mate.position.set(r.x,r.y,r.z);mate.rotation.set(-Math.PI/2,r.yaw,0)}
 const u=mate.userData,alive=pal.hp>0,kneel=alive&&!!pal.planting,holds=alive&&!!pal.hb;
 u.back.visible=alive&&!holds&&!bomb&&carrier===(guest()?'host':'guest');u.pack.visible=holds;
-// шаг, бег, прыжок и присед считаются по тому, как напарник двигается
-{const a=u.anim||(u.anim={x:v.x,z:v.z,speed:0,phase:0,c:0,air:0}),dist=Math.hypot(v.x-a.x,v.z-a.z),step=dist<1?dist:0,d=Math.max(dt,.001);a.x=v.x;a.z=v.z;
-a.speed=ease(a.speed,step/d,10,d);a.phase+=step*3.2;a.c=ease(a.c,alive&&pal.low&&!kneel?1:0,11,d);a.air=ease(a.air,alive&&(v.y||0)-floorAt(v.x,v.z)>.12?1:0,14,d);
-const m=alive?Math.min(1,a.speed/2.4)*(1-a.air):0,run=alive?Math.max(0,Math.min(1,(a.speed-2.8)/1)):0,sw=Math.sin(a.phase)*(.45+.4*run)*m*(1-.45*a.c);
-u.legs.forEach((l,i)=>{l.rotation.x=kneel?(i?-1.05:1.05):(i?-sw:sw)+(i?-1:1)*a.c+(i?.45:1)*a.air;l.position.y=.82});
-if(alive&&!kneel){mate.position.y+=Math.abs(Math.cos(a.phase))*.06*run*m-.38*a.c;mate.rotation.x=-.14*run*(1-a.c)-.1*a.c}}u.pack.position.set(.13,1.05,-.46);
-if(holds){for(const k in u.guns)u.guns[k].visible=false;poseArm(u.arms[0],SHOULDER[0],[.42,1.08,-.14],[.34,1.06,-.45]);poseArm(u.arms[1],SHOULDER[1],[-.3,1.06,-.2],[-.08,1.06,-.45])}
-if(kneel){mate.position.y-=.42;u.pack.position.set(0,.47,-.58);const t=performance.now(),tap=.08*Math.max(0,Math.sin(t/90));
-poseArm(u.arms[0],SHOULDER[0],[.38,.98,-.22],[.08+.06*Math.sin(t/310),.66+tap,-.56]);poseArm(u.arms[1],SHOULDER[1],[-.38,.95,-.24],[-.22,.54,-.56])}
+// шаг, бег, прыжок, присед и колено смешиваются плавно
+let kn=0;if(alive){const g=gait(u,u.legs,v.x,v.z,dt,pal.low&&!kneel,v.air,kneel);mate.position.y+=g.y;mate.rotation.x=g.lean;kn=g.kn}else{u.anim=null;for(const l of u.legs)l.rotation.x=l.userData.knee.rotation.x=0}
+u.pack.position.set(.13,1.05,-.46);
+if(holds){for(const k in u.guns)u.guns[k].visible=false;const t=performance.now(),tap=.08*Math.max(0,Math.sin(t/90)),m=(a,b)=>a.map((v,i)=>lerp(v,b[i],kn));
+poseArm(u.arms[0],SHOULDER[0],m([.42,1.08,-.14],[.38,.98,-.22]),m([.34,1.06,-.45],[.08+.06*Math.sin(t/310),.66+tap,-.56]));poseArm(u.arms[1],SHOULDER[1],m([-.3,1.06,-.2],[-.38,.95,-.24]),m([-.08,1.06,-.45],[-.22,.54,-.56]));u.pack.position.set(0,lerp(1.05,.47,kn),lerp(-.46,-.58,kn))}
 const rl=alive?v.rl||0:0;if((pal.lastRl||0)<.2&&rl>=.2){const fx=-Math.sin(v.yaw),fz=-Math.cos(v.yaw);dropMag(HOLD[pal.w]?pal.w:'ak',v.x+fx*.5,(v.y||0)+.95,v.z+fz*.5,v.yaw)}pal.lastRl=rl}
 function fromGuest(m){if(!pal)return;
 if(m.t==='nick')mateNick=cleanNick(m.n);
 else if(m.t==='chat')chatLine(mateName(),m.x);
 else if(m.t==='v')record(m,performance.now());
-else if(m.t==='p'){const moved=Math.hypot(m.x-pal.x,m.z-pal.z);Object.assign(pal,{x:m.x,z:m.z,y:m.y,ey:m.ey,yaw:m.yaw,low:m.low,planting:m.planting,w:WEAPONS[m.w]?m.w:'ak',vyaw:m.vyaw,vp:m.vp,sc:m.sc,hb:m.hb,pp:+m.pp||0,rl:+m.rl||0});pal.walk=(pal.walk||0)+moved;if(pal.walk>1.7){pal.walk=0;if(!m.low)sfx.step(.2*near(Math.hypot(P.x-pal.x,P.z-pal.z)))}}
+else if(m.t==='p'){const moved=Math.hypot(m.x-pal.x,m.z-pal.z);Object.assign(pal,{x:m.x,z:m.z,y:m.y,ey:m.ey,yaw:m.yaw,low:m.low,planting:m.planting,w:WEAPONS[m.w]?m.w:'ak',vyaw:m.vyaw,vp:m.vp,sc:m.sc,hb:m.hb,pp:+m.pp||0,rl:+m.rl||0});push(pal.tr||(pal.tr=track()),{x:pal.x,y:pal.y||0,z:pal.z,yaw:pal.yaw,air:!!m.air},m.at,performance.now());pal.walk=(pal.walk||0)+moved;if(pal.walk>1.7){pal.walk=0;if(!m.low)sfx.step(.2*near(Math.hypot(P.x-pal.x,P.z-pal.z)))}}
 else if(!run||over||pal.hp<=0)return;
 else if(m.t==='hit'){const b=bots[m.id];if(b)damageBot(b,m.dm,m.marks,true)}
 else if(m.t==='board')breakBoard();
 else if(m.t==='tr')palShot(m);
 else if(m.t==='throw'&&carrier==='guest'&&!bomb)launch(m.x,m.y,m.z,m.vx,m.vy,m.vz,'guest')}
-function palShot(m){const see=spectating(),w=pal&&GUNS[pal.w]?pal.w:'ak',a=see||!pal?m.a:muzzle(pal.x,pal.y,pal.z,-Math.sin(pal.yaw),-Math.cos(pal.yaw),TIP[w],mate?mate.scale.y:1);tracer(a,m.b,mine,mine);if(pal&&!bots.some(b=>b.hp>0&&Math.hypot(b.x-m.b.x,b.z-m.b.z)<.5))addHole({x:pal.x,y:pal.ey,z:pal.z},m.b);const e=ear();sfx.shot(see?1:Math.max(.35,1-Math.hypot(e.x-m.a.x,e.z-m.a.z)/45));
+function palShot(m){const see=spectating(),w=pal&&GUNS[pal.w]?pal.w:'ak',q=pal?.v||pal,a=see||!pal?m.a:muzzle(q.x,q.y,q.z,-Math.sin(q.yaw),-Math.cos(q.yaw),TIP[w],mate?mate.scale.y:1);tracer(a,m.b,mine,mine);if(pal&&!bots.some(b=>b.hp>0&&Math.hypot(b.x-m.b.x,b.z-m.b.z)<.5))addHole({x:pal.x,y:pal.ey,z:pal.z},m.b);const e=ear();sfx.shot(see?1:Math.max(.35,1-Math.hypot(e.x-m.a.x,e.z-m.a.z)/45));
 if(see){kick=1;GUNS[w].add(flash);flash.position.z=MUZZLE[w];flash.visible=true;setTimeout(()=>flash.visible=false,40)}}
 function fromHost(m){
 if(m.t==='nick')mateNick=cleanNick(m.n);
@@ -599,18 +615,18 @@ else if(m.t==='sfx')sfx[m.n]?.();
 else if(m.t==='end'){score[0]=num(m.score[0]);score[1]=num(m.score[1]);over=true;scoped=firing=false;closeShop(!m.matchOver);matchOver=m.matchOver;
 if(!matchOver){overT=5;overText=`<b>${esc(m.title)}</b><br>${esc(m.desc)}`;$('msg').style.display='block'}else{run=false;$('t').textContent=m.title;$('d').textContent=m.desc+' Ждём, пока хост начнёт новый матч.';$('menu').style.display='';lockMenu();document.exitPointerLock?.()}}}
 function applyState(m){if(pal.hp>0&&m.host.hp<=0)pal.hp=0;
-Object.assign(pal,m.host);hp=m.hp;carrier=m.c;loose=m.d?{x:m.d[0],y:m.d[1],z:m.d[2],fly:m.d[3],t:m.d[4]}:null;roundTime=m.round;plant=planting?plant:0;defuser=m.def?{hp:1}:null;defuse=m.defuse;
+Object.assign(pal,m.host);push(pal.tr||(pal.tr=track()),{x:pal.x,y:pal.y||0,z:pal.z,yaw:pal.yaw,air:!!pal.air},m.host.at,performance.now());hp=m.hp;carrier=m.c;loose=m.d?{x:m.d[0],y:m.d[1],z:m.d[2],fly:m.d[3],t:m.d[4]}:null;roundTime=m.round;plant=planting?plant:0;defuser=m.def?{hp:1}:null;defuse=m.defuse;
 if(board.hp>0&&m.board<=0)boardSound();board.hp=m.board;board.m.visible=m.board>0;
 if(m.bomb&&!bomb){bomb={x:m.bomb[0],z:m.bomb[2],...bombModel()};bomb.m.position.set(m.bomb[0],m.bomb[1],m.bomb[2]);bomb.m.rotation.y=m.bomb[3];bomb.show(9);S.add(bomb.m);tick=1}
 if(bomb)timer=m.timer;
-m.bots.forEach(([x,z,ry,h,sy,sn],i)=>{const b=bots[i];if(!b)return;const moved=Math.hypot(x-b.x,z-b.z);if(h<=0&&b.hp>0)S.remove(b.m);if(h>0&&b.hp<=0)S.add(b.m);b.x=x;b.z=z;b.hp=h;b.m.scale.y=sy;b.ry=ry;
-if(moved>.005&&moved<1){b.phase+=moved*4.2;b.legs.forEach((l,j)=>l.rotation.x=Math.sin(b.phase+j*Math.PI)*.55);if((b.walk=(b.walk||0)+moved)>1.6){b.walk=0;const d=Math.hypot(P.x-x,P.z-z);if(d<14)sfx.step(.22*(1-d/14)*(sn?.15:1))}}else b.legs.forEach(l=>l.rotation.x=0)});
+m.bots.forEach(([x,z,ry,h,sy,sn],i)=>{const b=bots[i];if(!b)return;const moved=Math.hypot(x-b.x,z-b.z);if(h<=0&&b.hp>0)S.remove(b.m);if(h>0&&b.hp<=0)S.add(b.m);b.x=x;b.z=z;b.hp=h;b.m.scale.y=sy;push(b.tr||(b.tr=track()),{x,y:0,z,yaw:ry},m.host.at,performance.now());
+if(moved>.005&&moved<1){if((b.walk=(b.walk||0)+moved)>1.6){b.walk=0;const d=Math.hypot(P.x-x,P.z-z);if(d<14)sfx.step(.22*(1-d/14)*(sn?.15:1))}}});
 Object.assign(me,row3(m.mine));Object.assign(friend,row3(m.theirs));stats.forEach((r,i)=>Object.assign(r,row3(m.stats[i])))}
 // напарник погиб и смотрит за нами: шлём ему короткий пакет со взглядом
 function viewTick(dt){if(hp<=0||pal.hp>0||(viewT-=dt)>0)return;viewT=Math.max(0,viewT+.0155);if(net.conn?.busy)return;
 send({t:'v',at:performance.now(),x:P.x,z:P.z,ey:gnd(P.x,P.z)+jy+eye,vyaw:yaw+sway,vp:pitch+rec})}
 function netTick(dt){placeMate(dt);if(!net||!pal||!run)return;viewTick(dt);if((sendT-=dt)>0)return;sendT=Math.max(0,sendT+.033);if(net.conn?.busy)return;
-const feet=gnd(P.x,P.z)+jy,self={x:P.x,z:P.z,y:feet,ey:feet+eye,yaw:hp<=0&&deadYaw!==null?deadYaw:yaw,low:!!low(),planting,w:wid,vyaw:yaw+sway,vp:pitch+rec,sc:scoped,hb:inHand||planting,pp:planting?plant/4:0,rl:reload>0?1-reload/W.reload:0};
+const feet=gnd(P.x,P.z)+jy,self={x:P.x,z:P.z,y:feet,ey:feet+eye,yaw:hp<=0&&deadYaw!==null?deadYaw:yaw,low:!!low(),planting,w:wid,at:performance.now(),air:jy>0,vyaw:yaw+sway,vp:pitch+rec,sc:scoped,hb:inHand||planting,pp:planting?plant/4:0,rl:reload>0?1-reload/W.reload:0};
 if(guest()){send({t:'p',...self});return}
 send({t:'s',c:carrier,d:loose&&[loose.x,loose.y,loose.z,loose.fly,loose.t],host:{...self,hp},hp:pal.hp,round:roundTime,timer,defuse,def:!!defuser,board:board.hp,bomb:bomb?[bomb.x,bomb.m.position.y,bomb.z,bomb.m.rotation.y]:null,
 bots:bots.map(b=>[b.x,b.z,b.m.rotation.y,b.hp,b.m.scale.y,b.sneak?1:0]),mine:friend,theirs:me,stats})}
