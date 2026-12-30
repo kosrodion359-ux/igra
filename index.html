@@ -179,13 +179,6 @@
         z-index: 4;
         position: fixed;
         inset: 0;
-        margin: auto;
-        width: min(94vw, 560px);
-        height: max-content;
-        background: var(--p);
-        border: 3px solid var(--a);
-        padding: 18px;
-        border-radius: 8px;
       }
       #go {
         position: static;
@@ -238,7 +231,6 @@
         accent-color: var(--a);
       }
       #menu {
-        max-height: 96vh;
         overflow: auto;
         box-sizing: border-box;
       }
@@ -256,17 +248,89 @@
         top: 50%;
         transform: translate(-50%, -50%);
         display: none;
-        z-index: 3;
-        width: min(80vw, 280px);
-        padding: 14px;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 10px;
+        z-index: 6;
+        width: min(94vw, 440px);
+        max-height: 96%;
+        overflow: auto;
+        box-sizing: border-box;
+        padding: 8px 10px 10px;
+        background: #15181af2;
+        border-color: #000;
+        color: #fff;
+        touch-action: pan-y;
+      }
+      #shop header {
+        grid-column: 1/3;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      #shop h3 {
+        margin: 6px 0 0;
+        font-size: 14px;
+        text-align: center;
       }
       #shop button {
-        position: static;
+        color: #dfffd2;
+        background: #3f7a37;
+        border: 2px solid #3f7a37;
+        border-radius: 4px;
+      }
+      #shop section button {
+        position: relative;
         display: block;
         width: 100%;
-        height: 46px;
-        border-radius: 6px;
-        margin-top: 8px;
+        height: 86px;
+        margin-top: 6px;
+        padding: 16px 8px 12px;
+      }
+      #shop header button {
+        width: 34px;
+        height: 30px;
+        background: #333;
+        border-color: #555;
+      }
+      #shop img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 0 1px #fff8) drop-shadow(0 2px 2px #0008);
+      }
+      #shop i,
+      #shop span,
+      #shop em {
+        position: absolute;
+        font-style: normal;
+        font-size: 12px;
+      }
+      #shop i {
+        left: 6px;
+        top: 3px;
+      }
+      #shop span {
+        right: 6px;
+        top: 3px;
+      }
+      #shop em {
+        right: 6px;
+        bottom: 2px;
+      }
+      #shop button.on {
+        background: #30363a;
+        border-color: #fff;
+        color: #999;
+      }
+      #shop button.on::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: 5px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #ffd34d;
       }
       #scope {
         position: fixed;
@@ -363,9 +427,6 @@
       #home {
         margin-top: 8px;
       }
-      #mp {
-        margin-bottom: 10px;
-      }
       #mp button,
       #mp input {
         height: 38px;
@@ -441,46 +502,19 @@
         background: var(--a);
       }
       #touch [data-a='fire'] {
-        right: calc(20px + env(safe-area-inset-right, 0px));
-        bottom: 74px;
         width: 86px;
         height: 86px;
         font-size: 15px;
         background: #b5432fcc;
       }
-      #touch [data-a='jump'] {
-        right: 118px;
-        bottom: 30px;
-      }
-      #touch [data-a='crouch'] {
-        right: 184px;
-        bottom: 14px;
-      }
-      #touch [data-a='reload'] {
-        right: 124px;
-        bottom: 102px;
-      }
-      #touch [data-a='scope'] {
-        right: 34px;
-        bottom: 174px;
-      }
       #touch [data-a='plant'] {
-        left: 168px;
-        bottom: 30px;
         background: var(--a);
       }
-      #touch [data-a='shop'] {
-        left: 168px;
-        bottom: 100px;
-      }
       #touch [data-a='throw'] {
-        left: 168px;
-        bottom: 170px;
         background: #b5432fcc;
       }
       #touch [data-a='pause'] {
         left: 50%;
-        margin-left: -52px;
         top: 74px;
         width: 48px;
         height: 34px;
@@ -488,7 +522,6 @@
       }
       #touch [data-a='table'] {
         left: 50%;
-        margin-left: 4px;
         top: 74px;
         width: 48px;
         height: 34px;
@@ -527,7 +560,6 @@
         height: 96px;
       }
       .touch #feed {
-        top: 112px;
         font-size: 11px;
       }
       .touch .u#hud {
@@ -542,7 +574,6 @@
         font-size: 10px;
       }
       .touch #ammo {
-        left: 152px;
         bottom: 4px;
         font-size: 16px;
         padding: 2px 8px;
@@ -661,7 +692,6 @@
       }
       #touch [data-a='chat'] {
         left: 50%;
-        margin-left: 60px;
         top: 74px;
         width: 48px;
         height: 34px;
@@ -690,7 +720,6 @@
         margin-bottom: 10px;
       }
       .touch #mic {
-        top: 148px;
         font-size: 12px;
       }
       .touch #mic.lobby {
@@ -1050,8 +1079,9 @@
     <div id="ammo" class="u"></div>
     <div id="msg" class="u"></div>
     <div id="shop" class="u">
-      <b>Магазин</b><button data-w="ak">1. Калаш — $2900</button
-      ><button data-w="deagle">2. Дигл — $700</button><button data-w="awp">3. АВП — $4750</button>
+      <header><b id="shoptitle">Магазин</b><button id="shopx" aria-label="Закрыть">✕</button></header>
+      <section><h3>Пистолеты</h3><button data-w="deagle"><i>2</i><span>Дигл</span><img alt="" /><em>$700</em></button></section>
+      <section><h3>Винтовки</h3><button data-w="ak"><i>1</i><span>Калаш</span><img alt="" /><em>$2900</em></button><button data-w="awp"><i>3</i><span>АВП</span><img alt="" /><em>$4750</em></button></section>
     </div>
     <div id="pause">
       <div class="u">
@@ -1177,7 +1207,10 @@
         const [x, z] = k.split(',').map(Number);
         g[z][x] = 1;
       });
-      g[8][24] = 4; // стенка: залезть нельзя, смотреть и стрелять поверх можно с подсадки
+      // низкие стенки между «Верхом» и А: залезть нельзя, бомбу перекинуть нельзя, смотреть и стрелять поверх можно.
+      // Высота по номеру клетки x. Пол на «Верху» — 1.5, глаза стоя — 3.0, с подсадки — около 4.7
+      const LOW = { 20: 3.8, 21: 3.4, 22: 3.3, 23: 3.6, 24: 3.8 };
+      for (const x in LOW) g[8][x] = 4;
       const crateX = (x) => x + 0.5;
       // укрытия на Б, которые выглядят не как ящики (столкновения те же)
       // высота построек выше обычного ящика (не больше 2.2, чтобы бомбу с крыши можно было подобрать)
@@ -1389,8 +1422,8 @@
             X = (x + 0.5) * C,
             Z = (z + 0.5) * C;
           if (v == 4) {
-            box(C, 3.3, C, walls[1], X, 1.65, Z);
-            box(C + 0.14, 0.14, C + 0.14, base, X, 3.3, Z);
+            box(C, LOW[x], C, walls[1], X, LOW[x] / 2, Z);
+            box(C + 0.14, 0.14, C + 0.14, base, X, LOW[x], Z);
           } else if (COVER.includes(x + ',' + z)) {
             box(C, 2.6, C, walls[1], X, 1.3, Z);
             box(C + 0.14, 0.14, C + 0.14, base, X, 2.62, Z);
@@ -1787,15 +1820,15 @@
       function hand(p, x, y, z) {
         gp(0.15, 0.11, 0.15, glove, x, y, z, 0, 0, p);
         for (let i = 0; i < 4; i++)
-          gp(0.04, 0.035, 0.15, skin, x - 0.085, y + 0.045 - i * 0.037, z - 0.01, 0, 0, p);
-        gp(0.04, 0.05, 0.11, skin, x + 0.07, y + 0.06, z - 0.04, 0, 0, p);
+          gp(0.04, 0.035, 0.15, glove, x - 0.085, y + 0.045 - i * 0.037, z - 0.01, 0, 0, p);
+        gp(0.04, 0.05, 0.11, glove, x + 0.07, y + 0.06, z - 0.04, 0, 0, p);
       }
       function arm(p, x, y, z, rx, ry) {
         const a = new THREE.Group();
         a.position.set(x, y, z);
         a.rotation.set(rx, ry, 0);
         p.add(a);
-        gp(0.11, 0.11, 0.16, skin, 0, 0, 0.08, 0, 0, a);
+        gp(0.11, 0.11, 0.16, glove, 0, 0, 0.08, 0, 0, a);
         gp(0.16, 0.16, 0.42, sleeve, 0, 0, 0.36, 0, 0, a);
         gp(0.175, 0.175, 0.05, black, 0, 0, 0.16, 0, 0, a);
       }
@@ -1896,7 +1929,7 @@
         arm(h, 0.02, -0.04, 0.06, 0.2, 0.4);
         if (i > 0) {
           held.userData.right = h;
-          held.userData.finger = gp(0.035, 0.035, 0.2, skin, -0.085, 0.045, -0.1, 0, 0, h);
+          held.userData.finger = gp(0.035, 0.035, 0.2, glove, -0.085, 0.045, -0.1, 0, 0, h);
         }
       }
       held.position.set(0, -0.19, -0.42);
@@ -1977,7 +2010,7 @@
       const onSill = (x, z) => span(x, W0, W1) && Math.abs(z - WZ) < 0.6;
       // что в стенах комнаты останавливает взгляд и пулю
       const solid = (x, z, y) =>
-        (Math.floor(x / C) === 24 && Math.floor(z / C) === 8 && y < 3.37) ||
+        (cell(x, z) === 4 && y < LOW[Math.floor(x / C)] + 0.07) ||
         thin(x, z, 0) ||
         plank(x, z) ||
         (Math.abs(x - L) < 0.15 && span(z, DZ, BZ) && y > 2.3) ||
@@ -2670,32 +2703,65 @@
         });
         return m;
       };
+      // Дигл по мотивам CS2: тёмный воронёный металл, гранёный ствол с планкой, насечки, курок и «хвост» рамки
+      const gunMetal = new THREE.MeshPhongMaterial({ color: '#5a524c', specular: '#b9aa98', shininess: 45 }),
+        gunDark = new THREE.MeshPhongMaterial({ color: '#332f2d', specular: '#776e66', shininess: 30 }),
+        gunShine = new THREE.MeshPhongMaterial({ color: '#8b837b', specular: '#fff2df', shininess: 70 });
+      // плоский контур, выдавленный на толщину t. side: точки [z, y] вид сбоку; иначе [x, y] сечение, t идёт вдоль ствола
+      function prism(pts, t, m, p, side, at = 0) {
+        const shape = new THREE.Shape(pts.map(([u, v]) => new THREE.Vector2(side ? -u : u, v))),
+          geo = new THREE.ExtrudeGeometry(shape, {
+            depth: t - 0.012,
+            bevelThickness: 0.006,
+            bevelSize: 0.006,
+            bevelOffset: -0.006,
+            bevelSegments: 1,
+          });
+        geo.translate(0, 0, -(t - 0.012) / 2);
+        if (side) geo.rotateY(Math.PI / 2);
+        const o = new THREE.Mesh(geo, m);
+        if (!side) o.position.z = at;
+        p.add(o);
+        return o;
+      }
       function deagleModel(p, bare) {
         const mag = new THREE.Group(),
           sup = new THREE.Group();
         p.add(mag, sup);
         p.userData = { mag, sup, delta: [0.04, -0.12, 0.02] };
-        gp(0.07, 0.22, 0.09, steel, 0, -0.2, 0.065, -0.24, 0, mag);
-        const b = (w, h, d, m, x, y, z, rx) => gp(w, h, d, m, x, y, z, rx, 0, p);
-        b(0.12, 0.095, 0.5, metal, 0, 0.015, -0.15);
-        b(0.07, 0.04, 0.5, metal, 0, 0.078, -0.15);
-        for (const x of [-0.048, 0.048])
-          gp(0.04, 0.04, 0.5, metal, x, 0.062, -0.15, 0, x > 0 ? -0.7 : 0.7, p);
-        rod(0.028, 0.02, black, 0, 0.03, -0.405, p);
-        rod(0.015, 0.02, black, 0, -0.025, -0.405, p);
-        b(0.125, 0.045, 0.09, dark, 0, 0.04, -0.04);
-        for (let i = 0; i < 5; i++) b(0.128, 0.085, 0.012, steel, 0, 0.015, 0.03 + i * 0.022);
-        b(0.022, 0.035, 0.025, black, 0, 0.112, -0.37);
-        for (const x of [-0.025, 0.025]) b(0.018, 0.035, 0.03, black, x, 0.11, 0.08);
-        b(0.105, 0.065, 0.46, steel, 0, -0.065, -0.14);
-        b(0.108, 0.012, 0.3, black, 0, -0.075, -0.22);
-        b(0.04, 0.055, 0.04, dark, 0, 0.055, 0.12, 0.5);
-        b(0.03, 0.016, 0.15, steel, 0, -0.175, -0.06);
-        b(0.03, 0.085, 0.016, steel, 0, -0.13, -0.13);
-        b(0.02, 0.055, 0.022, black, 0, -0.12, -0.045, -0.35);
-        b(0.1, 0.27, 0.13, dark, 0, -0.2, 0.065, -0.24);
-        for (const x of [-0.055, 0.055]) b(0.012, 0.2, 0.095, black, x, -0.2, 0.065, -0.24);
-        b(0.11, 0.03, 0.145, steel, 0, -0.335, 0.098, -0.24);
+        const b = (w, h, d, m, x, y, z, rx, to = p) => gp(w, h, d, m, x, y, z, rx, 0, to);
+        b(0.07, 0.22, 0.09, gunDark, 0, -0.2, 0.065, -0.24, mag);
+        b(0.11, 0.03, 0.145, gunDark, 0, -0.335, 0.098, -0.24, mag);
+        // ствол: широкий снизу, скошенный кверху
+        prism([[-0.06, -0.035], [0.06, -0.035], [0.06, 0.045], [0.024, 0.1], [-0.024, 0.1], [-0.06, 0.045]], 0.29, gunMetal, p, false, -0.262);
+        for (let i = 0; i < 9; i++) b(0.05, 0.008, 0.012, gunDark, 0, 0.103, -0.36 + i * 0.026);
+        rod(0.022, 0.012, black, 0, 0.04, -0.405, p);
+        // затвор
+        prism([[-0.118, -0.035], [0.125, -0.035], [0.125, 0.055], [0.085, 0.098], [-0.118, 0.098]], 0.132, gunMetal, p, true);
+        for (const x of [-0.067, 0.067]) {
+          for (let i = 0; i < 7; i++) b(0.004, 0.11, 0.007, black, x, 0.026, -0.005 + i * 0.016, -0.2);
+          b(0.012, 0.022, 0.05, gunShine, x, 0.055, 0.085, -0.3); // предохранитель
+          b(0.004, 0.004, 0.25, black, x * 0.93, 0.005, -0.27);
+        }
+        // прицел и курок
+        b(0.018, 0.032, 0.022, gunDark, 0, 0.12, -0.385);
+        for (const x of [-0.024, 0.024]) b(0.022, 0.028, 0.03, gunDark, x, 0.11, 0.065);
+        b(0.026, 0.06, 0.028, gunDark, 0, 0.065, 0.14, -0.5);
+        for (let i = 0; i < 3; i++) b(0.03, 0.006, 0.012, gunShine, 0, 0.066 + i * 0.012, 0.155 + i * 0.007, -0.5);
+        // рамка с планкой под стволом и выступом над кистью
+        prism([[-0.375, -0.033], [0.12, -0.033], [0.185, -0.043], [0.195, -0.066], [0.165, -0.078], [0.11, -0.105], [-0.15, -0.105], [-0.2, -0.082], [-0.375, -0.082]], 0.112, gunDark, p, true);
+        for (let i = 0; i < 6; i++) b(0.085, 0.018, 0.018, gunDark, 0, -0.088, -0.355 + i * 0.028);
+        b(0.012, 0.018, 0.05, gunShine, -0.062, -0.06, -0.01);
+        // спусковая скоба и крючок
+        b(0.032, 0.014, 0.15, gunDark, 0, -0.178, -0.065);
+        b(0.032, 0.09, 0.014, gunDark, 0, -0.14, -0.136, 0.15);
+        b(0.018, 0.055, 0.016, gunShine, 0, -0.125, -0.05, -0.35);
+        // рукоять с накладками
+        prism([[-0.015, -0.095], [0.115, -0.095], [0.175, -0.33], [0.048, -0.338]], 0.096, gunMetal, p, true);
+        for (const x of [-0.052, 0.052]) {
+          b(0.01, 0.185, 0.086, black, x, -0.215, 0.077, -0.24);
+          b(0.012, 0.016, 0.016, gunShine, x, -0.2, 0.074, -0.24);
+        }
         if (!bare) {
           hand(p, 0.005, -0.18, 0.085);
           hand(sup, -0.04, -0.24, 0.06);
@@ -2764,6 +2830,13 @@
         u.sup0 = u.sup.position.clone();
       }
       // Перезарядка от первого лица: наклон, старый магазин вниз, новый на место, затвор
+      // Положение оружия на экране, как в CS2: справа внизу, ствол повёрнут к прицелу, виден левый бок
+      // [x, y, z, поворот к центру, наклон]
+      const VIEW = {
+        ak: [0.15, -0.14, -0.23, 0.11, -0.03],
+        deagle: [0.14, -0.125, -0.27, 0.16, -0.05],
+        awp: [0.155, -0.15, -0.22, 0.09, -0.02],
+      };
       function animGun(id, p, bx, by) {
         const o = GUNS[id],
           u = o.userData,
@@ -2773,8 +2846,9 @@
         u.mag.visible = !f.gone;
         u.mag.position.set(u.mag0.x, u.mag0.y - (p < 0.2 ? 0 : drop), u.mag0.z);
         u.sup.position.set(u.sup0.x + dx * f.reach, u.sup0.y + dy * f.reach - drop, u.sup0.z + dz * f.reach);
-        o.position.set(0.09 + bx, -0.12 + by - f.tilt * 0.02, -0.2 + kick * 0.035 + f.bolt * 0.025);
-        o.rotation.set(kick * 0.09 + f.tilt * 0.22, f.tilt * 0.2, f.tilt * 0.55);
+        const [vx, vy, vz, turn, lean] = VIEW[id];
+        o.position.set(vx + bx, vy + by - f.tilt * 0.02, vz + kick * 0.035 + f.bolt * 0.025);
+        o.rotation.set(kick * 0.09 + f.tilt * 0.22, turn + f.tilt * 0.2, lean + f.tilt * 0.55);
       }
       // Установка: пачка опускается, палец набирает код, в конце жмёт красную кнопку
       const ease = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
@@ -2867,15 +2941,46 @@
         for (const k in GUNS) GUNS[k].visible = k === id;
       }
       const atSpawn = () => P.x >= 14 * C && P.x < 17 * C && P.z >= C && P.z < 3 * C,
-        shopOpen = () => $('shop').style.display === 'block';
+        shopOpen = () => $('shop').style.display === 'grid';
       function closeShop(relock) {
         if (!shopOpen()) return;
         $('shop').style.display = 'none';
         if (relock) lock();
       }
+      // Картинки в магазине — снимки сбоку тех же 3D-моделей, что в руках. Делаются один раз при первом открытии
+      let shopShots = false;
+      function shootGuns() {
+        if (shopShots) return;
+        const r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
+        r.setSize(400, 140);
+        for (const [id, build] of Object.entries({ ak: akModel, deagle: deagleModel, awp: awpModel })) {
+          const sc = new THREE.Scene(),
+            m = new THREE.Group();
+          build(m, true);
+          sc.add(m, new THREE.HemisphereLight('#fff', '#776655', 1.2));
+          const l = new THREE.DirectionalLight('#fff', 0.8);
+          l.position.set(3, 4, 1);
+          sc.add(l);
+          const box = new THREE.Box3().setFromObject(m),
+            c = box.getCenter(new THREE.Vector3()),
+            size = box.getSize(new THREE.Vector3()),
+            w = Math.max(size.z, (size.y * 400) / 140) * 0.53,
+            view = new THREE.OrthographicCamera(-w, w, (w * 140) / 400, (-w * 140) / 400, 0.1, 10);
+          view.position.set(c.x + 3, c.y, c.z);
+          view.lookAt(c);
+          r.render(sc, view);
+          document.querySelector(`[data-w="${id}"] img`).src = r.domElement.toDataURL();
+          m.traverse((o) => o.geometry?.dispose());
+        }
+        r.dispose();
+        r.forceContextLoss();
+        shopShots = true;
+      }
       function openShop() {
         if (!run || over || hp <= 0 || !atSpawn()) return;
-        $('shop').style.display = 'block';
+        shootGuns();
+        $('shop').style.display = 'grid';
+        document.querySelectorAll('[data-w]').forEach((b) => b.classList.toggle('on', b.dataset.w === wid));
         firing = scoped = false;
         document.exitPointerLock?.();
       }
@@ -2888,6 +2993,7 @@
         closeShop(true);
       }
       document.querySelectorAll('[data-w]').forEach((b) => (b.onclick = () => buy(b.dataset.w)));
+      $('shopx').onclick = () => closeShop(true);
       oncontextmenu = (e) => e.preventDefault();
       onmousedown = (e) => {
         if (e.button === 2 && run && hp > 0 && !inHand && wid === 'awp' && reload <= 0 && !shopOpen())
@@ -3027,7 +3133,7 @@
       }
       function shoot() {
         if (cool > 0 || reload > 0) return;
-        if (cool < -0.3 || reload > 0) spray = 0;
+        if (cool < -0.3) spray = 0;
         cool = W.delay;
         ammo--;
         sfx.shot();
@@ -3107,7 +3213,7 @@
             tone(2100, 0.16, 0.09, 0, 'triangle');
             tone(2800, 0.1, 0.12, 0.05, 'triangle');
           }
-          if (guest()) send({ t: 'hit', id: best.id, w: wid, head, leg, air, scoped });
+          if (guest()) send({ t: 'hit', id: best.id, w: wid, head, leg, air, scoped, x: P.x, y: gnd(P.x, P.z) + eye + jy, z: P.z, ang, up: aimP });
           else damageBot(best, dm, marks, false);
         }
         kick = 1;
@@ -3530,6 +3636,7 @@
             }
           } else if (!bomb && freeze <= 0) roundTime -= dt;
           if (shopOpen() && !atSpawn()) closeShop(true);
+          if (shopOpen()) $('shoptitle').textContent = freeze > 0 ? `До начала раунда: ${Math.ceil(freeze)}` : 'Магазин';
           if (planting) scoped = false;
           if (!over && !guest()) {
             if (!bomb && hp <= 0 && !(pal && pal.hp > 0))
@@ -3975,7 +4082,7 @@
       };
       const blockedAt = (x, y, z) => {
         const v = cell(x, z);
-        return v === undefined || v === 1 || solid(x, z, y);
+        return v === undefined || v === 1 || v === 4 || solid(x, z, y); // 4: через стенку с уступами бомба не летит ни на какой высоте
       };
       function launch(x, y, z, vx, vy, vz, by) {
         carrier = null;
@@ -4936,6 +5043,28 @@
       }
       // Гость сообщает только, чем и куда попал. Урон и значки считает хост и не даёт стрелять чаще, чем может оружие.
       // Запас в 5 выстрелов нужен, чтобы после задержки сети честные попадания не пропадали
+      // Хост сам проверяет выстрел гостя: стреляли оттуда, где гость стоит, луч проходит через бота и его не закрывает стена.
+      // Гость видит ботов с задержкой сети, поэтому сверяем с их положениями за последнюю секунду
+      function checkHit(b, m) {
+        if (!['x', 'y', 'z', 'ang', 'up'].every((k) => Number.isFinite(m[k]))) return null;
+        if (Math.hypot(m.x - pal.x, m.z - pal.z) > 1.5 || Math.abs(m.y - pal.ey) > 1) return null;
+        const fx = -Math.sin(m.ang),
+          fz = -Math.cos(m.ang),
+          h = 1.85 * b.m.scale.y;
+        let found = null;
+        for (const q of [b, ...(b.past || [])]) {
+          const dx = q.x - m.x,
+            dz = q.z - m.z,
+            d = dx * fx + dz * fz,
+            y = m.y + Math.tan(m.up) * d - hy(q.x, q.z);
+          if (d <= 0 || Math.abs(dx * fz - dz * fx) > 0.55 || y < -0.25 || y > h + 0.25) continue;
+          if (!sees(m, m.y, q, hy(q.x, q.z) + Math.max(0.1, Math.min(h - 0.05, y)))) continue;
+          const head = y >= 1.47 * b.m.scale.y - 0.2;
+          if (head) return { head };
+          found = { head };
+        }
+        return found;
+      }
       function palHit(m) {
         const b = Number.isInteger(m.id) ? bots[m.id] : null;
         if (freeze > 0 || !b || b.hp <= 0 || !Object.keys(WEAPONS).includes(m.w)) return;
@@ -4947,7 +5076,9 @@
         r.at = now;
         if (r.n < 1) return;
         r.n--;
-        const head = m.head === true,
+        const seen = checkHit(b, m);
+        if (!seen) return;
+        const head = m.head === true && seen.head,
           dm = head ? 100 : (m.leg === true && G.leg) || G.dmg;
         damageBot(
           b,
@@ -5125,6 +5256,14 @@
         viewTick(dt);
         if ((sendT -= dt) > 0) return;
         sendT = Math.max(0, sendT + 0.033);
+        if (!guest()) {
+          const now = performance.now();
+          for (const b of bots) {
+            const past = b.past || (b.past = []);
+            past.push({ x: b.x, z: b.z, at: now });
+            while (now - past[0].at > 1000) past.shift();
+          }
+        }
         if (net.conn?.busy) return;
         const feet = gnd(P.x, P.z) + jy,
           self = {
@@ -5464,7 +5603,7 @@
       let lastSeen = {};
       const inView = (b, p, d) =>
         (-Math.sin(b.m.rotation.y) * (p.x - b.x) - Math.cos(b.m.rotation.y) * (p.z - b.z)) / (d || 1) >=
-        Math.cos((60 * Math.PI) / 180);
+        Math.cos((50 * Math.PI) / 180);
       const SPREAD = [
         [0, 0],
         [1, 0],
