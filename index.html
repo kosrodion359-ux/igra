@@ -1094,7 +1094,7 @@
     </div>
     <div id="menu">
       <div id="ml">
-        <h2 id="t">Песчаный квартал · версия 125</h2>
+        <h2 id="t">Песчаный квартал · версия 128</h2>
         <p id="d">Заложите бомбу на А или Б или убейте всех ботов.</p>
         <label id="nl"
           >Ваш ник<input id="nick" maxlength="12" placeholder="Придумайте ник" autocomplete="off" /></label
@@ -1943,6 +1943,7 @@
       const flash = box(0.18, 0.18, 0.18, glow, 0, 0.02, -0.88, gun);
       flash.visible = flash.castShadow = false;
       let kick = 0,
+        shotT = 9, // секунд с последнего выстрела
         rec = 0;
       // Модель бомбы: брикеты, ремни, экран с кодом, клавиши 1–9 и красная кнопка
       function bombModel() {
@@ -2733,24 +2734,24 @@
         b(0.07, 0.22, 0.09, gunDark, 0, -0.2, 0.065, -0.24, mag);
         b(0.11, 0.03, 0.145, gunDark, 0, -0.335, 0.098, -0.24, mag);
         // ствол: широкий снизу, скошенный кверху
-        prism([[-0.06, -0.035], [0.06, -0.035], [0.06, 0.045], [0.024, 0.1], [-0.024, 0.1], [-0.06, 0.045]], 0.29, gunMetal, p, false, -0.262);
-        for (let i = 0; i < 9; i++) b(0.05, 0.008, 0.012, gunDark, 0, 0.103, -0.36 + i * 0.026);
-        rod(0.022, 0.012, black, 0, 0.04, -0.405, p);
+        prism([[-0.07, -0.04], [0.07, -0.04], [0.07, 0.055], [0.03, 0.122], [-0.03, 0.122], [-0.07, 0.055]], 0.58, gunMetal, p, false, -0.407);
+        for (let i = 0; i < 19; i++) b(0.062, 0.01, 0.014, gunDark, 0, 0.125, -0.645 + i * 0.027);
+        rod(0.032, 0.012, black, 0, 0.045, -0.698, p);
         // затвор
         prism([[-0.118, -0.035], [0.125, -0.035], [0.125, 0.055], [0.085, 0.098], [-0.118, 0.098]], 0.132, gunMetal, p, true);
         for (const x of [-0.067, 0.067]) {
           for (let i = 0; i < 7; i++) b(0.004, 0.11, 0.007, black, x, 0.026, -0.005 + i * 0.016, -0.2);
           b(0.012, 0.022, 0.05, gunShine, x, 0.055, 0.085, -0.3); // предохранитель
-          b(0.004, 0.004, 0.25, black, x * 0.93, 0.005, -0.27);
+          b(0.004, 0.008, 0.52, black, x * 1.06, 0.008, -0.41);
         }
         // прицел и курок
-        b(0.018, 0.032, 0.022, gunDark, 0, 0.12, -0.385);
+        b(0.022, 0.036, 0.028, gunDark, 0, 0.142, -0.675);
         for (const x of [-0.024, 0.024]) b(0.022, 0.028, 0.03, gunDark, x, 0.11, 0.065);
         b(0.026, 0.06, 0.028, gunDark, 0, 0.065, 0.14, -0.5);
         for (let i = 0; i < 3; i++) b(0.03, 0.006, 0.012, gunShine, 0, 0.066 + i * 0.012, 0.155 + i * 0.007, -0.5);
         // рамка с планкой под стволом и выступом над кистью
-        prism([[-0.375, -0.033], [0.12, -0.033], [0.185, -0.043], [0.195, -0.066], [0.165, -0.078], [0.11, -0.105], [-0.15, -0.105], [-0.2, -0.082], [-0.375, -0.082]], 0.112, gunDark, p, true);
-        for (let i = 0; i < 6; i++) b(0.085, 0.018, 0.018, gunDark, 0, -0.088, -0.355 + i * 0.028);
+        prism([[-0.665, -0.033], [0.12, -0.033], [0.185, -0.043], [0.195, -0.066], [0.165, -0.078], [0.11, -0.105], [-0.15, -0.105], [-0.2, -0.082], [-0.23, -0.09], [-0.665, -0.09]], 0.12, gunDark, p, true);
+        for (let i = 0; i < 15; i++) b(0.084, 0.018, 0.018, gunDark, 0, -0.096, -0.64 + i * 0.028);
         b(0.012, 0.018, 0.05, gunShine, -0.062, -0.06, -0.01);
         // спусковая скоба и крючок
         b(0.032, 0.014, 0.15, gunDark, 0, -0.178, -0.065);
@@ -2842,13 +2843,24 @@
           u = o.userData,
           f = phases(p),
           [dx, dy, dz] = u.delta,
-          drop = f.out * 0.5;
+          drop = f.out * 0.5,
+          // дигл: за 0.08 с подлетает вверх, потом плавно опускается
+          flip =
+            id !== 'deagle' || shotT >= 0.5
+              ? 0
+              : shotT < 0.08
+                ? Math.sin((shotT / 0.08) * (Math.PI / 2))
+                : 1 - smoothstep((shotT - 0.08) / 0.42);
         u.mag.visible = !f.gone;
         u.mag.position.set(u.mag0.x, u.mag0.y - (p < 0.2 ? 0 : drop), u.mag0.z);
         u.sup.position.set(u.sup0.x + dx * f.reach, u.sup0.y + dy * f.reach - drop, u.sup0.z + dz * f.reach);
         const [vx, vy, vz, turn, lean] = VIEW[id];
-        o.position.set(vx + bx, vy + by - f.tilt * 0.02, vz + kick * 0.035 + f.bolt * 0.025);
-        o.rotation.set(kick * 0.09 + f.tilt * 0.22, turn + f.tilt * 0.2, lean + f.tilt * 0.55);
+        o.position.set(
+          vx + bx,
+          vy + by - f.tilt * 0.02 + flip * 0.035,
+          vz + kick * 0.035 + f.bolt * 0.025 + flip * 0.045,
+        );
+        o.rotation.set(kick * 0.09 + f.tilt * 0.22 + flip * 0.75, turn + f.tilt * 0.2, lean + f.tilt * 0.55);
       }
       // Установка: пачка опускается, палец набирает код, в конце жмёт красную кнопку
       const ease = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
@@ -2880,7 +2892,7 @@
           lift = Math.sin(k * Math.PI) * 0.06 + (n > 0 && frac < 0.45 ? 0 : 0.012);
         r.position.set(a[0] + (c[0] - a[0]) * k, a[1] + (c[1] - a[1]) * k + lift, a[2] + (c[2] - a[2]) * k);
       }
-      const MUZZLE = { ak: -0.95, deagle: -0.59, awp: -1.34 };
+      const MUZZLE = { ak: -0.95, deagle: -0.88, awp: -1.34 };
       let wid = 'ak',
         W = WEAPONS.ak,
         scoped = false,
@@ -2935,6 +2947,7 @@
         reload = 0;
         cool = Math.max(cool, 0.3);
         spray = 0;
+        shotT = 9;
         scoped = firing = false;
         GUNS[id].add(flash);
         flash.position.z = MUZZLE[id];
@@ -3217,6 +3230,7 @@
           else damageBot(best, dm, marks, false);
         }
         kick = 1;
+        shotT = 0;
         spray++;
         if (wid === 'ak') {
           const [up, right] = PATTERN[Math.min(spray, 29)];
@@ -3659,6 +3673,7 @@
         $('hurt').style.opacity = pain;
         cam.position.set(P.x, eye + jy + gnd(P.x, P.z), P.z);
         kick *= Math.exp(-14 * dt);
+        shotT += dt;
         if (!firing || reload > 0) {
           rec *= Math.exp(-5 * dt);
           sway *= Math.exp(-5 * dt);
@@ -4479,7 +4494,7 @@
         );
       }
       // Где у фигуры дуло: правее центра и впереди ствола
-      const TIP = { ak: 1.05, deagle: 0.61, awp: 1.31 };
+      const TIP = { ak: 1.05, deagle: 0.8, awp: 1.31 };
       const muzzle = (x, y, z, fx, fz, len, h = 1) => ({
         x: x + fx * len - fz * 0.13,
         y: y + 1.14 * h,
@@ -5107,6 +5122,7 @@
         sfx.shot(see ? 1 : Math.max(0.35, 1 - Math.hypot(e.x - m.a.x, e.z - m.a.z) / 45));
         if (see) {
           kick = 1;
+          shotT = 0;
           GUNS[w].add(flash);
           flash.position.z = MUZZLE[w];
           flash.visible = true;
