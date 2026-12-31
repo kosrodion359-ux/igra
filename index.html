@@ -3099,11 +3099,11 @@
         firing = false;
         bots = [];
         const spawn = [
-          [10, 17],
-          [11, 17],
-          [12, 17],
           [10, 16],
           [11, 16],
+          [12, 17],
+          [10, 17],
+          [11, 17],
         ];
         newPlaces();
         intel = {};
@@ -3122,6 +3122,7 @@
             w,
             id,
             role,
+            march: role === 'Б', // в начале раунда защитники Б идут колонной
             x: (x + 0.5) * CX,
             z: (z + 0.5) * C,
             hp: 100,
@@ -5444,8 +5445,8 @@
         return best;
       }
       const AI = [
-        { speed: 4, hit: 0.4 },
-        { speed: 4.3, hit: 0.42 },
+        { speed: 4.5, hit: 0.4 },
+        { speed: 4.5, hit: 0.42 },
         { speed: 4.5, hit: 0.45 },
       ];
       const POSTS = {
@@ -5901,6 +5902,10 @@
               goal = { x: (x + 0.5) * CX, z: (z + 0.5) * C };
               b.post = null;
               b.hold = Math.hypot(goal.x - b.x, goal.z - b.z) < 0.4;
+              if (b.hold) b.march = false;
+              // второй держится позади первого, пока тот не дошёл до позиции
+              const lead = b.march && bots.find((o) => o.hp > 0 && o.duty === 'Б' && o.march && o.id < b.id);
+              if (lead) goal = Math.hypot(lead.x - b.x, lead.z - b.z) > 2 ? { x: lead.x, z: lead.z } : null;
             }
             if (goal && walk(b, goal, dt)) turnTo = b.face;
             else if (b.alert && !bomb && !onA && !onB && !atWindow) b.alert = null;
