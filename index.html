@@ -1094,7 +1094,7 @@
     </div>
     <div id="menu">
       <div id="ml">
-        <h2 id="t">Песчаный квартал · версия 128</h2>
+        <h2 id="t">Песчаный квартал · версия 142</h2>
         <p id="d">Заложите бомбу на А или Б или убейте всех ботов.</p>
         <label id="nl"
           >Ваш ник<input id="nick" maxlength="12" placeholder="Придумайте ник" autocomplete="off" /></label
@@ -1142,7 +1142,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
       const N = 28,
-        C = 2.3,
+        C = 2.7,
         K = C / 3,
         g = [...Array(N)].map(() => Array(N).fill(1));
       // задний Б, коридор Б, верхний коридор, база атаки, лестница, верх
@@ -1200,7 +1200,6 @@
         [18, 11],
         [17, 9],
         [24, 9],
-        [21, 14],
       ].forEach(([x, z]) => (g[z][x] = 2));
       const COVER = ['17,11', '20,13', '22,9'];
       COVER.forEach((k) => {
@@ -1222,7 +1221,6 @@
         '1,7': 2.1,
         '17,9': 1.1,
         '24,9': 1.1,
-        '21,14': 2.2,
         '23,11': 1.2,
         '18,11': 2.2,
       };
@@ -1235,7 +1233,6 @@
         '1,7': 'fence',
         '17,9': 'stall',
         '24,9': 'pots',
-        '21,14': 'statue',
         '18,11': 'column',
         '17,14': 'barrels',
         '23,11': 'cart',
@@ -1283,7 +1280,7 @@
       const S = new THREE.Scene();
       S.background = new THREE.Color('#8fc4dc');
       S.fog = new THREE.Fog('#d9cda8', 25, 70);
-      const cam = new THREE.PerspectiveCamera(75, 1, 0.03, 100);
+      const cam = new THREE.PerspectiveCamera(75, 1, 0.03, 130);
       cam.rotation.order = 'YXZ';
       function size() {
         R.setSize(innerWidth, innerHeight);
@@ -1320,7 +1317,7 @@
       sun.castShadow = true;
       sun.shadow.mapSize.set(2048, 2048);
       sun.shadow.bias = -0.0008;
-      Object.assign(sun.shadow.camera, { left: -48, right: 48, top: 48, bottom: -48, far: 90 });
+      Object.assign(sun.shadow.camera, { left: -56, right: 56, top: 56, bottom: -56, far: 110 });
       sun.shadow.camera.updateProjectionMatrix();
       // Свои текстуры, нарисованные кодом
       function tex(base, paint) {
@@ -1578,7 +1575,8 @@
           const [cx, cz] = key.split(',').map(Number),
             X = (cx + 0.5) * C,
             Z = (cz + 0.5) * C,
-            Y = hy(X, Z);
+            Y = hy(X, Z),
+            had = S.children.length;
           if (kind === 'van') {
             box(1.6, 0.9, 1.6, blue, X, 0.65, Z);
             box(1.5, 0.2, 1.5, iron, X, 0.1, Z);
@@ -1653,6 +1651,16 @@
                 box(0.09, 2.1, 0.18, wood, X + i, Y + 1.05, Z + n * 0.23);
               }
           }
+          // модели рассчитаны на клетку 2.3 м: растягиваем по ширине, чтобы совпадали со столкновениями
+          const k = C / 2.3;
+          for (const o of S.children.slice(had)) {
+            o.position.x = X + (o.position.x - X) * k;
+            o.position.z = Z + (o.position.z - Z) * k;
+            if (!o.rotation.x && !o.rotation.z) {
+              o.scale.x *= k;
+              o.scale.z *= k;
+            }
+          }
         }
         // окно на восточной стене над помостом
         box(0.08, 1.4, 1.7, wood, 8 * C - 0.04, 2.3, 6 * C);
@@ -1716,7 +1724,7 @@
           const inst = new THREE.InstancedMesh(unit, m, list.length);
           list.forEach((o, i) => {
             const { width, height, depth } = o.geometry.parameters;
-            o.scale.set(width, height, depth);
+            o.scale.set(width * o.scale.x, height * o.scale.y, depth * o.scale.z);
             o.updateMatrix();
             inst.setMatrixAt(i, o.matrix);
             S.remove(o);
@@ -2172,6 +2180,7 @@
         pspeed = 0,
         riding = false,
         pinned = false,
+        carrying = false,
         lastFeet = 0;
       // Тела игроков и ботов: сталкиваемся, на присевшего напарника можно залезть
       const mateBody = () => {
@@ -2214,6 +2223,8 @@
         lastFeet = gnd(P.x, P.z) + jy;
         // пока напарник стоит на голове, встать нельзя; подпрыгнул или сошёл — можно
         pinned = near && !riding && m.feet - lastFeet > 0.9 && m.feet - lastFeet < 1.35;
+        // напарник на голове (у присевшего или стоящего): прыгать нельзя
+        carrying = near && !riding && m.feet - lastFeet > 0.9 && m.feet - lastFeet < 1.95;
       }
       const TOUCH = !!globalThis.matchMedia?.('(pointer:coarse)').matches;
       const low = () => pinned || keys.KeyC || keys.ControlLeft || keys.ControlRight;
@@ -2666,7 +2677,7 @@
       }
       function reach(o, d) {
         let t = 0;
-        while (t < 60) {
+        while (t < 80) {
           t += 0.1;
           const x = o.x + d.x * t,
             y = o.y + d.y * t,
@@ -3033,7 +3044,7 @@
         eye = 1.5;
         eyeV = bob.fall = 0;
         for (const k of [bob.amp, bob.lift, bob.land]) k.x = k.v = 0;
-        riding = pinned = false;
+        riding = pinned = carrying = false;
         lastFeet = 0;
         full();
         bots.forEach((b) => trash(b.m));
@@ -3074,6 +3085,7 @@
           [10, 16],
           [11, 16],
         ];
+        newPlaces();
         intel = {};
         midAge = 99;
         retake = null;
@@ -4004,7 +4016,7 @@
           !e.repeat &&
           freeze <= 0 &&
           !planting &&
-          !pinned &&
+          !carrying &&
           !onSill(P.x, P.z) &&
           jy === 0 &&
           vy === 0
@@ -5230,13 +5242,13 @@
         m.bots.forEach((row, i) => {
           const b = bots[i];
           if (!b || !nums(row, 5)) return;
-          const [x, z, ry, h, sy, sn] = row;
+          const [x, z, ry, bhp, sy, sn] = row;
           const moved = Math.hypot(x - b.x, z - b.z);
-          if (h <= 0 && b.hp > 0) S.remove(b.m);
-          if (h > 0 && b.hp <= 0) S.add(b.m);
+          if (bhp <= 0 && b.hp > 0) S.remove(b.m);
+          if (bhp > 0 && b.hp <= 0) S.add(b.m);
           b.x = x;
           b.z = z;
-          b.hp = h;
+          b.hp = bhp;
           b.m.scale.y = sy;
           push(b.tr || (b.tr = track()), { x, y: 0, z, yaw: ry }, h.at, performance.now());
           if (moved > 0.005 && moved < 1) {
@@ -5431,6 +5443,14 @@
         ],
         'Окно': [[10, 12]],
       };
+      // позиции у окна (клетки по x): слева, прямо, справа
+      const WSPOTS = [9.8, 10.5, 11.2];
+      // на Б после инфы про мид: места, откуда виден выход с шорта
+      const BMID = [
+        [5, 9],
+        [4, 9],
+        [2, 8],
+      ];
       // Где замечены атакующие: боты делятся этим и перетягиваются
       let intel = {},
         midAge = 99,
@@ -5451,35 +5471,38 @@
         CENTER = { 'А': [21, 11], 'Б': [4, 7] };
       // выход с мида на Б
       const MIDEXIT = { x: 7.5 * C, z: 10.5 * C };
-      // на А у атакующих один выход (пандус и проход под спуском): защитники А всегда держат его
-      const AHOLD = [
-          [19, 11],
-          [22, 10],
-          [19, 9],
-          [21, 12],
-        ],
-        AEXIT = { x: 25.5 * C, z: 12.5 * C };
-      // на Б защитники прячутся по углам: первый смотрит на выход с заднего Б, второй на выход с мида
-      // три набора углов: на задний Б, на мид и запасной. Каждый раунд бот выбирает случайный
-      const BHOLD = [
-          [
-            [2, 7],
-            [4, 9],
-            [6, 6],
-            [7, 5],
-            [1, 5],
-          ],
-          [
-            [5, 9],
-            [6, 7],
-            [6, 8],
-          ],
-          [
-            [2, 9],
-            [1, 8],
-          ],
-        ],
+      // на А у атакующих один выход (пандус и проход под спуском), на Б смотрят задний Б
+      const AEXIT = { x: 25.5 * C, z: 12.5 * C },
         BEXIT = { x: 3.5 * C, z: 5.5 * C };
+      // позиции защитников: каждая у ящика или стены, и с неё виден вход на точку
+      const COVERS = {
+        'А': [
+          [18, 9], [19, 9], [17, 10], [22, 10], [23, 10], [19, 11],
+          [20, 11], [22, 11], [17, 12], [19, 12], [21, 12], [21, 14],
+        ],
+        'Б': [
+          [1, 5], [2, 5], [4, 5], [3, 6], [5, 6], [6, 6], [4, 7],
+          [5, 7], [7, 7], [3, 8], [6, 8], [2, 9], [6, 9],
+        ],
+      };
+      // у каждого бота своё место на А и на Б; каждый раунд они меняются, но кто-то может остаться
+      const places = { 'А': [], 'Б': [] };
+      function newPlaces() {
+        for (const site in places) {
+          const old = places[site],
+            next = [],
+            free1 = (p) => next.every((q) => !q || Math.max(Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1])) > 1);
+          for (let id = 0; id < 5; id++) if (old[id] && Math.random() < 0.25 && free1(old[id])) next[id] = old[id];
+          for (let id = 0; id < 5; id++) {
+            if (next[id]) continue;
+            let pool = COVERS[site].filter((p) => p !== old[id] && free1(p));
+            // свободных мест поодаль не осталось: берём любое незанятое
+            if (!pool.length) pool = COVERS[site].filter((p) => p !== old[id] && !next.includes(p));
+            next[id] = pool[Math.floor(Math.random() * pool.length)];
+          }
+          places[site] = next;
+        }
+      }
       const sideOf = (x, z) => {
         const cx = x / C,
           cz = z / C;
@@ -5541,6 +5564,7 @@
         if (host ? hp > 0 : pal.hp > 0) return;
         const n = 'Бот ' + (b.id + 1);
         stats[b.id].k++;
+        if (b.duty === 'Окно') b.spot = ((b.spot ?? 1) + 1 + Math.floor(Math.random() * 2)) % 3;
         (host ? me : friend).d++;
         feed(n, host ? myName() : mateName(), [b.w], false);
         send({ t: 'feed', a: n, v: host ? 'Напарник' : 'Вы', marks: [b.w], own: false });
@@ -5802,7 +5826,6 @@
             const entering =
               b.duty === 'Окно' &&
               board.hp > 0 &&
-              !b.alert &&
               !bomb &&
               !(b.x > L && b.x < R2 && b.z > DZ && b.z < BZ);
             if (entering) {
@@ -5822,9 +5845,15 @@
                 }
               }
             }
+            // держит окно: не бежит за замеченным игроком, стоит на одной из трёх позиций
+            const atWindow = b.duty === 'Окно' && !bomb;
+            if (atWindow && !entering) {
+              goal = { x: WSPOTS[(b.spot ??= 1)] * C, z: 12.5 * C };
+              b.post = null;
+            }
             const onA = b.duty === 'А' && !b.alert && !bomb;
             if (onA) {
-              const [x, z] = AHOLD[bots.filter((o) => o.hp > 0 && o.duty === 'А' && o.id < b.id).length % 4];
+              const [x, z] = places['А'][b.id];
               goal = { x: (x + 0.5) * C, z: (z + 0.5) * C };
               b.post = null;
             }
@@ -5833,37 +5862,29 @@
             let bLook = BEXIT;
             if (onB) {
               const n = bots.filter((o) => o.hp > 0 && o.duty === 'Б' && o.id < b.id).length % 3,
-                // второй уходит следить за мидом, только если там вас заметили (последние 10 с)
-                list = BHOLD[n === 1 && midAge >= 10 ? 2 : n],
-                [x, z] = list[(b.pick ??= Math.floor(Math.random() * 60)) % list.length];
-              if (n === 1 && midAge < 10) bLook = MIDEXIT;
+                [x, z] = midAge < 10 ? BMID[n] : places['Б'][b.id];
+              // инфа про мид: все на Б смотрят выход с шорта
+              if (midAge < 10) bLook = MIDEXIT;
               // остался один и был колл «мид»: проверяет по очереди оба входа
               if (
                 midAge < 10 &&
                 bots.filter((o) => o.hp > 0 && o.duty === 'Б').length === 1 &&
                 Math.floor(roundAge / 2.5) % 2
               )
-                bLook = MIDEXIT;
+                bLook = BEXIT;
               goal = { x: (x + 0.5) * C, z: (z + 0.5) * C };
               b.post = null;
               b.hold = Math.hypot(goal.x - b.x, goal.z - b.z) < 0.4;
             }
-            // вдвоём на Б: вместе подходят к туннелю (задний Б) и проверяют его, один раз за раунд
-            if (onB && !b.alert && !b.tunnelDone) {
-              const pair = bots.filter((o) => o.hp > 0 && o.duty === 'Б').slice(0, 2),
-                n = pair.indexOf(b),
-                spot = (i) => ({ x: 3.5 * C, z: (5.5 + i) * C }),
-                at = (o, i) => Math.hypot(spot(i).x - o.x, spot(i).z - o.z) < 0.4;
-              if (n >= 0 && pair.length === 2 && pair.every((o) => sideOf(o.x, o.z) === 'Б')) {
-                goal = spot(n);
-                bLook = { x: 3.5 * C, z: 2.5 * C };
-                b.hold = at(b, n);
-                if (pair.every(at) && (b.tunnelTime = (b.tunnelTime || 0) + dt) >= 3) b.tunnelDone = true;
-              }
-            }
             if (goal && walk(b, goal, dt)) turnTo = b.face;
-            else if (b.alert && !bomb && !onB) b.alert = null;
-            if (onA) turnTo = Math.atan2(b.x - AEXIT.x, b.z - AEXIT.z);
+            else if (b.alert && !bomb && !onB && !atWindow) b.alert = null;
+            if (atWindow && b.x > L && b.x < R2 && b.z > DZ && b.z < BZ) turnTo = 0;
+            if (onA) {
+              // из угла, где стоял памятник, выхода не видно: оттуда смотрят на подход к закладке
+              const corner = String(places['А'][b.id]) === '21,14',
+                at = corner ? { x: 22.5 * C, z: 11.5 * C } : AEXIT;
+              turnTo = Math.atan2(b.x - at.x, b.z - at.z);
+            }
             if (onB) turnTo = Math.atan2(b.x - bLook.x, b.z - bLook.z);
             if (b.alert && b.alert.age < (onB ? 3 : 1)) turnTo = Math.atan2(b.x - b.alert.x, b.z - b.alert.z);
           }
